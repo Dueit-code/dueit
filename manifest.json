@@ -1,0 +1,19 @@
+{
+"name": "듀잇",
+"short_name": "듀잇",
+"description": "함께 공부하고 목표를 달성하는 스터디 트래커 듀잇",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#FFFFFF",
+"theme_color": "#FFFFFF",
+"icons": [
+{
+"src": "./icon.svg",
+"sizes": "any",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
