@@ -920,6 +920,10 @@
         jeongeun: ["취업 준비", "자격증", "독서"],
         minyoung: ["취업 준비", "자격증", "독서"]
       },
+      goalCategories: {
+        jeongeun: ["취업 준비", "자격증", "독서"],
+        minyoung: ["취업 준비", "자격증", "독서"]
+      },
       attendance: {
         jeongeun: [],
         minyoung: []
@@ -1199,6 +1203,10 @@
                   jeongeun: data.categories?.jeongeun || [...DEFAULT_STATE.categories.jeongeun],
                   minyoung: data.categories?.minyoung || [...DEFAULT_STATE.categories.minyoung]
                 },
+                goalCategories: {
+                  jeongeun: data.goalCategories?.jeongeun || data.categories?.jeongeun || [...DEFAULT_STATE.goalCategories.jeongeun],
+                  minyoung: data.goalCategories?.minyoung || data.categories?.minyoung || [...DEFAULT_STATE.goalCategories.minyoung]
+                },
                 attendance: {
                   jeongeun: data.attendance?.jeongeun || [],
                   minyoung: data.attendance?.minyoung || []
@@ -1251,6 +1259,10 @@
             categories: {
               jeongeun: parsed.categories?.jeongeun || [...DEFAULT_STATE.categories.jeongeun],
               minyoung: parsed.categories?.minyoung || [...DEFAULT_STATE.categories.minyoung]
+            },
+            goalCategories: {
+              jeongeun: parsed.goalCategories?.jeongeun || parsed.categories?.jeongeun || [...DEFAULT_STATE.goalCategories.jeongeun],
+              minyoung: parsed.goalCategories?.minyoung || parsed.categories?.minyoung || [...DEFAULT_STATE.goalCategories.minyoung]
             },
             goals: normalizeGoalDates(parsed.goals || DEFAULT_STATE.goals)
           };
@@ -1667,20 +1679,34 @@
       const name = input.value.trim();
       if (!name) return;
 
-      const list = appState.categories[myUser] || [];
+      const list = appState.goalCategories[myUser] || [];
       if (list.includes(name)) {
         showToast("이미 존재하는 카테고리입니다.");
         return;
       }
-      appState.categories[myUser] = [...list, name];
+      appState.goalCategories[myUser] = [...list, name];
       selectedGoalCategory = name;
-      activeStudyCategory = name;
-      saveTimerPersistence();
       input.value = "";
       document.getElementById("goal-add-category-form").classList.add("hidden");
       persistState();
       renderAll();
-      showToast(`'${name}' 카테고리가 추가되었습니다.`);
+      showToast(`체크리스트에 '${name}' 카테고리가 추가되었습니다.`);
+    };
+
+    window.deleteGoalCategory = function(catName) {
+      if (!myUser) return;
+      const list = appState.goalCategories[myUser] || [];
+      if (list.length <= 1) {
+        showToast("최소 1개의 카테고리는 남겨야 해요!");
+        return;
+      }
+      appState.goalCategories[myUser] = list.filter((c) => c !== catName);
+      if (selectedGoalCategory === catName) {
+        selectedGoalCategory = appState.goalCategories[myUser][0];
+      }
+      persistState();
+      renderAll();
+      showToast(`체크리스트에서 '${catName}' 카테고리가 삭제되었습니다.`);
     };
 
     window.selectGoalCategory = function(cat) {
@@ -1695,7 +1721,7 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const myCats = appState.categories[myUser] || ["취업 준비", "자격증", "독서"];
+      const myCats = appState.goalCategories[myUser] || ["취업 준비", "자격증", "독서"];
       const catToUse = myCats.includes(selectedGoalCategory) ? selectedGoalCategory : (myCats[0] || "기타");
 
       appState.goals = [
@@ -1739,7 +1765,7 @@
     function renderGoals() {
       if (!myUser) return;
       const isJ = myUser === "jeongeun";
-      const myCats = appState.categories[myUser] || ["취업 준비", "자격증", "독서"];
+      const myCats = appState.goalCategories[myUser] || ["취업 준비", "자격증", "독서"];
 
       document.getElementById("goal-date-display").textContent = formatKoreanDateWithDow(selectedGoalDate);
       const badgeEl = document.getElementById("goal-date-badge");
@@ -1793,7 +1819,7 @@
               </button>
               ${
                 myCats.length > 1
-                  ? `<button type="button" onclick="deleteCategory('${cat}')" class="pr-2 pl-0.5 py-1 opacity-75 hover:opacity-100" title="카테고리 삭제">×</button>`
+                  ? `<button type="button" onclick="deleteGoalCategory('${cat}')" class="pr-2 pl-0.5 py-1 opacity-75 hover:opacity-100" title="카테고리 삭제">×</button>`
                   : ""
               }
             </div>
@@ -1898,13 +1924,29 @@
       }
       appState.categories[myUser] = [...list, name];
       activeStudyCategory = name;
-      selectedGoalCategory = name;
       saveTimerPersistence();
       input.value = "";
       document.getElementById("add-category-form").classList.add("hidden");
       persistState();
       renderAll();
-      showToast(`'${name}' 카테고리가 추가되었습니다.`);
+      showToast(`타이머에 '${name}' 카테고리가 추가되었습니다.`);
+    };
+
+    window.deleteCategory = function(catName) {
+      if (!myUser) return;
+      const list = appState.categories[myUser] || [];
+      if (list.length <= 1) {
+        showToast("최소 1개의 카테고리는 남겨야 해요!");
+        return;
+      }
+      appState.categories[myUser] = list.filter((c) => c !== catName);
+      if (activeStudyCategory === catName) {
+        activeStudyCategory = appState.categories[myUser][0];
+      }
+      saveTimerPersistence();
+      persistState();
+      renderAll();
+      showToast(`타이머에서 '${catName}' 카테고리가 삭제되었습니다.`);
     };
 
     window.deleteCategory = function(catName) {
