@@ -132,20 +132,17 @@
                 <stop offset="100%" stop-color="#D1FAE5" />
               </linearGradient>
             </defs>
-            <!-- Soft Gradient Filled Outlined Rounded Checkmark -->
             <path d="M 27 63 C 23 59 23 53 27 49 C 31 45 37 45 41 49 L 52 60 L 81 31 C 85 27 91 27 95 31 C 99 35 99 41 95 45 L 59 81 C 55 85 49 85 45 81 L 27 63 Z"
                   fill="url(#duetCheckFillMain)" stroke="url(#duetCheckGradMain)" stroke-width="6.5" stroke-linejoin="round" />
           </svg>
         </div>
 
-        <!-- Korean Title '듀잇' ONLY -->
         <h1 class="text-[28px] font-extrabold text-slate-900 tracking-tight">듀잇</h1>
         <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
           본인의 프로필을 선택해주세요.<br/>
           한 번 선택하면 기기에 고정되어 변경할 수 없어요!
         </p>
 
-        <!-- Two Selection Cards: 정은 & 민영 -->
         <div class="w-full grid grid-cols-2 gap-3.5 mt-8">
           <button onclick="selectInitialRole('jeongeun')" id="role-card-jeongeun"
             class="group rounded-[24px] p-6 bg-[#EBF7FE]/70 hover:bg-[#EBF7FE] border-2 border-[#BAE3FC] focus:border-[#0EA5E9] transition-all flex flex-col items-center text-center shadow-2xs">
@@ -161,52 +158,51 @@
             <span class="text-base font-extrabold text-slate-900">민영</span>
           </button>
         </div>
+
+        <div id="role-confirm-box" class="hidden w-full mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 animate-pop">
+          <p id="role-confirm-text" class="text-xs font-bold text-slate-700">
+            정은으로 시작할까요? 선택 후에는 바꿀 수 없습니다.
+          </p>
+          <button onclick="confirmInitialRole()" id="role-confirm-btn"
+            class="w-full py-3.5 rounded-xl bg-[#0EA5E9] text-white text-xs font-extrabold shadow-sm active:scale-[0.98] transition">
+            네, 이 계정으로 시작할게요!
+          </button>
+        </div>
       </div>
 
-      <!-- Confirmation Box -->
-      <div id="role-confirm-box" class="hidden rounded-2xl bg-white border border-slate-200/90 shadow-soft p-4 space-y-3 animate-pop">
-        <p id="role-confirm-text" class="text-xs font-bold text-slate-800 text-center">
-          정은으로 시작할까요? 선택 후에는 바꿀 수 없습니다.
-        </p>
-        <button onclick="confirmInitialRole()" id="role-confirm-btn"
-          class="w-full py-3.5 rounded-xl bg-[#0EA5E9] text-white text-xs font-extrabold shadow-sm active:scale-[0.98] transition">
-          네, 이 계정으로 시작할게요
-        </button>
+      <div class="text-center text-[11px] text-slate-400">
+        듀잇 · 함께 기록하고 성장하는 스터디 트래커
       </div>
     </div>
 
-    <!-- ==================== 2. TOP HEADER & STATUS SELECTOR ==================== -->
-    <header class="shrink-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 px-5 pt-4 pb-3">
+    <!-- ==================== 2. TOP HEADER ==================== -->
+    <header class="shrink-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-100 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
       <div class="flex items-center justify-between gap-2">
-        <!-- Left: Outlined Blue-to-Green Gradient Checkmark Logo + '듀잇' -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-center p-1.5 shrink-0">
-            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="듀잇 로고">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#EBF7FE] to-[#ECFDF5] border border-slate-200/70 flex items-center justify-center p-1.5 shrink-0">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="duetCheckGradHeader" x1="20" y1="60" x2="100" y2="35" gradientUnits="userSpaceOnUse">
+                <linearGradient id="duetCheckGradHdr" x1="20" y1="60" x2="100" y2="35" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0EA5E9" />
                   <stop offset="50%" stop-color="#06B6D4" />
                   <stop offset="100%" stop-color="#10B981" />
                 </linearGradient>
-                <linearGradient id="duetCheckFillHeader" x1="20" y1="60" x2="100" y2="35" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#E0F2FE" />
-                  <stop offset="100%" stop-color="#D1FAE5" />
-                </linearGradient>
               </defs>
               <path d="M 27 63 C 23 59 23 53 27 49 C 31 45 37 45 41 49 L 52 60 L 81 31 C 85 27 91 27 95 31 C 99 35 99 41 95 45 L 59 81 C 55 85 49 85 45 81 L 27 63 Z"
-                    fill="url(#duetCheckFillHeader)" stroke="url(#duetCheckGradHeader)" stroke-width="7.5" stroke-linejoin="round" />
+                    fill="#FFFFFF" stroke="url(#duetCheckGradHdr)" stroke-width="9" stroke-linejoin="round" />
             </svg>
           </div>
-          <div>
-            <h1 class="text-[20px] font-extrabold tracking-tight text-slate-900 leading-none">듀잇</h1>
-            <div class="flex items-center gap-1.5 mt-1 text-[11px] text-slate-400">
-              <span id="header-identity-dot" class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9]"></span>
-              <span id="header-identity-label" class="font-semibold text-slate-500">정은 접속 중</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[17px] font-extrabold tracking-tight text-slate-900">듀잇</h1>
+              <span id="header-identity-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                <span id="header-identity-dot" class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9]"></span>
+                <span id="header-identity-label">정은 접속 중</span>
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Right: 3 Status Options with Emojis ('🔥 집중', '☕ 휴식', '✨ 목표 달성') -->
         <div class="relative">
           <button onclick="toggleStatusDropdown()" id="header-status-btn"
             class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border flex items-center gap-1.5 shadow-2xs transition active:scale-95 bg-[#EBF7FE] text-[#0EA5E9] border-[#BAE3FC]">
@@ -229,7 +225,6 @@
         </div>
       </div>
 
-      <!-- Partner Live Status Strip -->
       <div id="partner-status-strip" class="mt-2.5 flex items-center justify-between text-[11px] bg-gradient-to-r from-[#EBF7FE]/60 via-slate-50 to-[#ECFDF5]/60 rounded-xl px-3 py-1.5 border border-slate-100">
         <div class="flex items-center gap-1.5">
           <span id="partner-dot" class="w-2 h-2 rounded-full bg-[#10B981]"></span>
@@ -242,16 +237,14 @@
     <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
     <main class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-4 pb-6 space-y-5">
 
-      <!-- ==================== TAB 1: 홈 (1.출석 체크 > 2.학습 현황 > 3.오늘의 다짐 > 4.수다 떨기) ==================== -->
+      <!-- ==================== TAB 1: 홈 ==================== -->
       <section id="tab-home" class="tab-panel space-y-5">
 
         <!-- Section 1: 출석 체크 -->
         <div class="rounded-[24px] bg-gradient-to-br from-[#FFF1F2] via-[#FFE4E6]/60 to-white border border-[#FECDD3] shadow-soft p-4">
           <div class="flex items-center justify-between gap-3">
-            <!-- Left Side: Circular Rubber Stamp ('출석') -->
             <div id="attendance-stamp-area" class="shrink-0 flex items-center justify-center"></div>
 
-            <!-- Middle Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <h2 class="text-sm font-extrabold text-slate-900">출석 체크</h2>
@@ -264,7 +257,6 @@
               </p>
             </div>
 
-            <!-- Right Side: Clickable '출석' Button -->
             <div class="shrink-0">
               <button id="attendance-checkin-btn" onclick="checkInToday()"
                 class="px-4 py-2.5 rounded-2xl bg-[#E11D48] hover:opacity-95 active:scale-95 text-white text-xs font-extrabold shadow-xs transition">
@@ -278,7 +270,7 @@
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="text-sm font-extrabold text-slate-800">학습 현황</h3>
-            <span class="text-[10px] font-semibold text-slate-400">체크리스트 달성률 & 누적 시간</span>
+            <span class="text-[10px] font-semibold text-slate-400">오늘 체크리스트 달성률 & 누적 시간</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -292,12 +284,10 @@
                 <span id="home-pct-jeongeun" class="text-xs font-extrabold text-[#0EA5E9]">67%</span>
               </div>
 
-              <!-- Checklist Completion Progress Bar -->
               <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#BAE3FC]/70">
                 <div id="home-bar-jeongeun" class="h-full bg-[#0EA5E9] rounded-full transition-all duration-500" style="width: 67%"></div>
               </div>
 
-              <!-- Today's Accumulated Study Time Below -->
               <div class="mt-2.5 pt-2 border-t border-[#BAE3FC]/60 flex items-center justify-between">
                 <span class="text-[10px] font-semibold text-slate-400">오늘 누적</span>
                 <span id="home-time-jeongeun" class="text-xs font-extrabold text-slate-900 tabular-nums">0분</span>
@@ -314,12 +304,10 @@
                 <span id="home-pct-minyoung" class="text-xs font-extrabold text-[#10B981]">50%</span>
               </div>
 
-              <!-- Checklist Completion Progress Bar -->
               <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#A7F3D0]/70">
                 <div id="home-bar-minyoung" class="h-full bg-[#10B981] rounded-full transition-all duration-500" style="width: 50%"></div>
               </div>
 
-              <!-- Today's Accumulated Study Time Below -->
               <div class="mt-2.5 pt-2 border-t border-[#A7F3D0]/60 flex items-center justify-between">
                 <span class="text-[10px] font-semibold text-slate-400">오늘 누적</span>
                 <span id="home-time-minyoung" class="text-xs font-extrabold text-slate-900 tabular-nums">0분</span>
@@ -328,27 +316,7 @@
           </div>
         </div>
 
-        <!-- Section 3: 오늘의 다짐 -->
-        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-800">✨ 오늘의 다짐</h3>
-            <button onclick="switchTab('goals')" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 transition">
-              목표 탭에서 수정 →
-            </button>
-          </div>
-          <div class="space-y-2">
-            <div class="rounded-xl bg-[#EBF7FE]/60 border border-[#BAE3FC]/80 px-3 py-2.5 flex items-start gap-2">
-              <span id="home-pledge-name-jeongeun" class="text-[11px] font-extrabold text-[#0EA5E9] shrink-0 mt-0.5">정은</span>
-              <p id="home-pledge-text-jeongeun" class="text-xs font-semibold text-slate-700 leading-snug">오늘 계획한 분량 꼭 다 끝내고 자자!</p>
-            </div>
-            <div class="rounded-xl bg-[#ECFDF5]/60 border border-[#A7F3D0]/80 px-3 py-2.5 flex items-start gap-2">
-              <span id="home-pledge-name-minyoung" class="text-[11px] font-extrabold text-[#10B981] shrink-0 mt-0.5">민영</span>
-              <p id="home-pledge-text-minyoung" class="text-xs font-semibold text-slate-700 leading-snug">핸드폰 멀리 두고 집중 4시간 채우기!</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section 4: 수다 떨기 -->
+        <!-- Section 3: 수다 떨기 -->
         <div class="rounded-[22px] bg-slate-50/90 border border-slate-200/70 p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-800">💬 수다 떨기</h3>
@@ -370,33 +338,54 @@
       </section>
 
       <!-- ==================== TAB 2: 목표 ==================== -->
-      <section id="tab-goals" class="tab-panel hidden space-y-5">
+      <section id="tab-goals" class="tab-panel hidden space-y-4">
 
-        <!-- 오늘의 다짐 작성하기 -->
-        <form onsubmit="handleSavePledge(event)" class="rounded-[22px] bg-white border border-slate-200/80 shadow-soft p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-800">✨ 오늘의 다짐 작성하기</span>
-            <span class="text-[10px] font-semibold text-slate-400">홈 화면에 바로 표시돼요</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <input id="goal-pledge-input" type="text" placeholder="오늘의 다짐을 작성해보세요"
-              class="flex-1 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
-            <button type="submit" id="goal-pledge-save-btn"
-              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shrink-0 transition">
-              저장
+        <!-- 날짜 이동 네비게이션 바 -->
+        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-soft px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <button type="button" onclick="changeGoalDate(-1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-600 transition shrink-0"
+            aria-label="이전 날짜">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <div class="flex items-center justify-center gap-2 min-w-0 flex-1">
+            <button type="button" onclick="openQuickDatePicker('goals')"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl hover:bg-slate-100 active:scale-95 transition min-w-0"
+              title="달력에서 날짜 선택">
+              <span id="goal-date-display" class="text-xs font-extrabold text-slate-900 truncate">2026년 12월 11일 (금)</span>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            </button>
+            <span id="goal-date-badge" class="px-2 py-0.5 rounded-full bg-[#EBF7FE] text-[#0EA5E9] text-[10px] font-extrabold shrink-0">오늘</span>
+            <button type="button" id="goal-today-btn" onclick="resetGoalDateToToday()"
+              class="hidden px-2 py-0.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold shrink-0 transition">
+              오늘로
             </button>
           </div>
-        </form>
+
+          <button type="button" onclick="changeGoalDate(1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-600 transition shrink-0"
+            aria-label="다음 날짜">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
 
         <!-- 할 일 추가 -->
         <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-soft p-4 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span id="goal-form-title" class="text-xs font-extrabold text-slate-900">할 일 추가</span>
-            <button type="button" onclick="toggleGoalAddCategoryInput()" id="goal-add-cat-toggle-btn"
-              class="text-[11px] font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-0.5">
-              <i data-lucide="plus" class="w-3 h-3"></i>
-              <span>카테고리 추가</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleGoalPrivateMode()" id="goal-private-toggle-btn"
+                class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-[11px] font-extrabold flex items-center gap-1 transition"
+                title="공개 여부 전환">
+                <i data-lucide="globe" class="w-3 h-3"></i>
+                <span>전체 공유</span>
+              </button>
+              <button type="button" onclick="toggleGoalAddCategoryInput()" id="goal-add-cat-toggle-btn"
+                class="text-[11px] font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-0.5">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+                <span>카테고리 추가</span>
+              </button>
+            </div>
           </div>
 
           <form id="goal-add-category-form" onsubmit="handleGoalAddCategory(event)" class="hidden flex items-center gap-1.5">
@@ -444,63 +433,100 @@
       <!-- ==================== TAB 3: 타이머 ==================== -->
       <section id="tab-timer" class="tab-panel hidden space-y-5">
 
+        <!-- 날짜 이동 네비게이션 바 (날짜별 누적 시간 조회) -->
+        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-soft px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <button type="button" onclick="changeTimerDate(-1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-600 transition shrink-0"
+            aria-label="이전 날짜">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <div class="flex items-center justify-center gap-2 min-w-0 flex-1">
+            <button type="button" onclick="openQuickDatePicker('timer')"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl hover:bg-slate-100 active:scale-95 transition min-w-0"
+              title="달력에서 날짜 선택">
+              <span id="timer-date-display" class="text-xs font-extrabold text-slate-900 truncate">2026년 12월 11일 (금)</span>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            </button>
+            <span id="timer-date-badge" class="px-2 py-0.5 rounded-full bg-[#EBF7FE] text-[#0EA5E9] text-[10px] font-extrabold shrink-0">오늘</span>
+            <button type="button" id="timer-today-btn" onclick="resetTimerDateToToday()"
+              class="hidden px-2 py-0.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold shrink-0 transition">
+              오늘로
+            </button>
+          </div>
+
+          <button type="button" onclick="changeTimerDate(1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-600 transition shrink-0"
+            aria-label="다음 날짜">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
         <!-- 1) STOPWATCH PANEL -->
         <div class="rounded-[24px] bg-white border border-slate-200/80 shadow-soft p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span id="sw-badge-dot" class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9]"></span>
-              <h2 class="text-sm font-extrabold text-slate-900">스톱워치</h2>
+              <h2 id="sw-panel-title" class="text-sm font-extrabold text-slate-900">스톱워치</h2>
             </div>
             <div class="text-xs font-bold text-slate-500">
-              오늘 누적 <span id="sw-cumulative-display" class="text-[#0EA5E9] font-extrabold">0분</span>
+              <span id="sw-cumulative-label">오늘 누적</span> <span id="sw-cumulative-display" class="text-[#0EA5E9] font-extrabold">0분</span>
             </div>
           </div>
 
-          <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-600">집중 카테고리 선택</span>
-              <button type="button" onclick="toggleAddCategoryInput()" class="text-[11px] font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-0.5">
-                <i data-lucide="plus" class="w-3 h-3"></i>
-                <span>카테고리 추가</span>
+          <!-- 오늘 날짜일 때만 스톱워치 측정 컨트롤 표시 -->
+          <div id="sw-live-controls" class="space-y-4">
+            <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-600">집중 카테고리 선택</span>
+                <button type="button" onclick="toggleAddCategoryInput()" class="text-[11px] font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-0.5">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                  <span>카테고리 추가</span>
+                </button>
+              </div>
+
+              <form id="add-category-form" onsubmit="handleAddCategory(event)" class="hidden flex items-center gap-1.5">
+                <input id="new-category-input" type="text" placeholder="새 카테고리 이름 (예: 전공 공부)"
+                  class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold shrink-0">등록</button>
+              </form>
+
+              <div id="sw-category-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="text-center py-1">
+              <div id="sw-display" class="text-[40px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none">
+                00:00:00
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-2">
+              <button id="sw-toggle-btn" onclick="toggleStopwatch()"
+                class="col-span-3 py-3 px-3 rounded-2xl bg-[#0EA5E9] hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span>스톱워치 시작</span>
+              </button>
+              <button onclick="saveStopwatchSession()"
+                class="col-span-2 py-3 px-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] text-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-slate-500"></i>
+                <span>누적 저장</span>
+              </button>
+              <button onclick="resetStopwatch()"
+                class="col-span-1 py-3 px-2 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 active:scale-[0.98] text-slate-500 font-bold text-xs flex items-center justify-center transition"
+                title="스톱워치 초기화" aria-label="스톱워치 초기화">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               </button>
             </div>
-
-            <form id="add-category-form" onsubmit="handleAddCategory(event)" class="hidden flex items-center gap-1.5">
-              <input id="new-category-input" type="text" placeholder="새 카테고리 이름 (예: 전공 공부)"
-                class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none" />
-              <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold shrink-0">등록</button>
-            </form>
-
-            <div id="sw-category-chips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="text-center py-1">
-            <div id="sw-display" class="text-[40px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none">
-              00:00:00
-            </div>
-          </div>
-
-          <div class="grid grid-cols-5 gap-2">
-            <button id="sw-toggle-btn" onclick="toggleStopwatch()"
-              class="col-span-3 py-3 px-4 rounded-2xl bg-[#0EA5E9] hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              <span>스톱워치 시작</span>
-            </button>
-            <button onclick="saveStopwatchSession()"
-              class="col-span-2 py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="plus-circle" class="w-4 h-4 text-slate-500"></i>
-              <span>누적 저장</span>
-            </button>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div id="sw-breakdown-wrapper" class="pt-3 border-t border-slate-100 space-y-2">
             <div class="text-[11px] font-bold text-slate-500">카테고리별 집중 시간</div>
             <div id="my-category-breakdown" class="grid grid-cols-2 gap-1.5"></div>
           </div>
         </div>
 
-        <!-- 2) POMODORO PANEL -->
-        <div class="rounded-[24px] bg-white border border-slate-200/80 shadow-soft p-5 space-y-3.5">
+        <!-- 2) POMODORO PANEL (오늘 날짜일 때만 표시) -->
+        <div id="pm-panel-card" class="rounded-[24px] bg-white border border-slate-200/80 shadow-soft p-5 space-y-3.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-base">🍅</span>
@@ -620,46 +646,83 @@
           <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
         </div>
 
-        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 id="selected-date-heading" class="text-sm font-extrabold text-slate-900">2026년 12월 11일 (금)</h3>
-              <p id="selected-date-att-summary" class="text-[11px] text-slate-500 mt-0.5">출석 현황 확인</p>
+        <!-- 1. 통합 카드: 선택 날짜 내 일정 + D-Day -->
+        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-card p-4 space-y-3.5">
+          <!-- 상단: 선택 날짜 내 일정 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-extrabold text-slate-800 shrink-0">◆ 내 일정</span>
+                <span id="selected-date-heading" class="text-[11px] font-semibold text-slate-400 truncate">2026년 12월 11일 (금)</span>
+              </div>
+              <button onclick="togglePrivateEventForm()" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-extrabold text-amber-700 shrink-0 transition">
+                + 일정 추가
+              </button>
             </div>
-            <button onclick="togglePrivateEventForm()" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-extrabold text-amber-700 transition">
-              ◆ 내 일정 추가
-            </button>
+
+            <form id="private-event-form" onsubmit="handleAddPrivateEvent(event)" class="hidden bg-amber-50/60 border border-amber-200/80 rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-amber-800">일정 추가</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="selectEventCategory('자소서 마감')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 text-white transition" data-cat="자소서 마감">자소서 마감</button>
+                <button type="button" onclick="selectEventCategory('면접')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="면접">면접</button>
+                <button type="button" onclick="selectEventCategory('시험')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="시험">시험</button>
+                <button type="button" onclick="selectEventCategory('기타')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="기타">기타</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="private-event-input" type="text" placeholder="일정 제목 입력 (예: OO기업 서류 제출)"
+                  class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold shrink-0">저장</button>
+              </div>
+            </form>
+
+            <div id="selected-date-private-events" class="space-y-1.5"></div>
           </div>
 
-          <form id="private-event-form" onsubmit="handleAddPrivateEvent(event)" class="hidden bg-amber-50/60 border border-amber-200/80 rounded-2xl p-3 space-y-2.5">
+          <!-- 하단: 슬림 D-Day -->
+          <div class="pt-3 border-t border-slate-100 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-amber-800">일정 추가</span>
+              <h3 class="text-[11px] font-extrabold text-slate-800 flex items-center gap-1">
+                <span class="text-[#EAB308]">◆</span>
+                <span>D-Day</span>
+              </h3>
+              <span class="text-[10px] font-semibold text-slate-400">나만 볼 수 있어요</span>
             </div>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="selectEventCategory('자소서 마감')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 text-white transition" data-cat="자소서 마감">자소서 마감</button>
-              <button type="button" onclick="selectEventCategory('면접')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="면접">면접</button>
-              <button type="button" onclick="selectEventCategory('시험')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="시험">시험</button>
-              <button type="button" onclick="selectEventCategory('기타')" class="ev-cat-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-600 border border-amber-200/80 transition" data-cat="기타">기타</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="private-event-input" type="text" placeholder="일정 제목 입력 (예: OO기업 서류 제출)"
-                class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold shrink-0">저장</button>
-            </div>
-          </form>
-
-          <div id="selected-date-private-events" class="space-y-1.5"></div>
+            <div id="calendar-dday-list" class="space-y-1.5"></div>
+          </div>
         </div>
 
-        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-card p-4 space-y-3">
+        <!-- 2. 선택 날짜 학습 기록 카드 (누적 학습 시간 & 체크리스트) -->
+        <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-card p-4 space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-              <span class="text-[#EAB308]">◆</span>
-              <span>D-Day</span>
-            </h3>
-            <span class="text-[10px] font-semibold text-slate-400">나만 볼 수 있어요</span>
+            <h3 class="text-xs font-extrabold text-slate-900">이날의 학습 기록</h3>
+            <span id="selected-date-att-summary" class="text-[11px] font-semibold text-slate-500">출석 현황 확인</span>
           </div>
-          <div id="calendar-dday-list" class="space-y-2"></div>
+
+          <!-- 해당 날짜 누적 시간 요약 -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold text-slate-700">⏱️ 누적 학습 시간</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-xl bg-[#EBF7FE]/60 border border-[#BAE3FC]/80 px-3 py-2 flex items-center justify-between">
+                <span id="cal-study-name-jeongeun" class="text-[11px] font-extrabold text-[#0EA5E9]">정은 누적</span>
+                <span id="cal-study-time-jeongeun" class="text-xs font-extrabold text-slate-900 tabular-nums">0분</span>
+              </div>
+              <div class="rounded-xl bg-[#ECFDF5]/60 border border-[#A7F3D0]/80 px-3 py-2 flex items-center justify-between">
+                <span id="cal-study-name-minyoung" class="text-[11px] font-extrabold text-[#10B981]">민영 누적</span>
+                <span id="cal-study-time-minyoung" class="text-xs font-extrabold text-slate-900 tabular-nums">0분</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 해당 날짜 체크리스트 현황 -->
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-slate-700">✅ 체크리스트</span>
+              <span id="cal-goals-summary-count" class="text-[10px] font-semibold text-slate-400"></span>
+            </div>
+            <div id="selected-date-goals-list" class="space-y-1.5"></div>
+          </div>
         </div>
 
       </section>
@@ -700,7 +763,7 @@
 
           <div>
             <label for="profile-bio-input" class="block text-xs font-bold text-slate-700 mb-1.5">한줄 소개</label>
-            <input id="profile-bio-input" type="text" placeholder="오늘의 다짐이나 한줄 소개를 적어보세요"
+            <input id="profile-bio-input" type="text" placeholder="한줄 소개를 적어보세요"
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
           </div>
 
@@ -713,6 +776,47 @@
       </section>
 
     </main>
+
+    <!-- Quick Date Picker Modal (for 목표 & 타이머 상단 날짜 선택) -->
+    <div id="quick-date-modal" onclick="if(event.target===this) closeQuickDatePicker()"
+      class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-5">
+      <div class="w-full max-w-[330px] rounded-[26px] bg-white border border-slate-200/90 shadow-2xl p-4 space-y-3 animate-pop">
+        <div class="flex items-center justify-between px-1">
+          <button type="button" onclick="changeQuickPickerMonth(-1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition" aria-label="이전 달">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <span id="quick-picker-month-title" class="text-sm font-extrabold text-slate-900">2026년 12월</span>
+          <button type="button" onclick="changeQuickPickerMonth(1)"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition" aria-label="다음 달">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+          <div class="text-rose-400">일</div>
+          <div>월</div>
+          <div>화</div>
+          <div>수</div>
+          <div>목</div>
+          <div>금</div>
+          <div class="text-blue-400">토</div>
+        </div>
+
+        <div id="quick-picker-grid" class="grid grid-cols-7 gap-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="selectQuickPickerDate(TODAY_STR)"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">
+            오늘
+          </button>
+          <button type="button" onclick="closeQuickDatePicker()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="pointer-events-none fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 translate-y-2">
@@ -768,8 +872,9 @@
       return `${y}-${m}-${d}`;
     }
 
-    const TODAY_STR = getLocalTodayStr();
+    let TODAY_STR = getLocalTodayStr();
     const ROLE_STORAGE_KEY = "duet_locked_user_role_v4";
+    const TIMER_PERSIST_KEY = "duet_background_timers_v1";
     const ANIMAL_FACE_EMOJIS = ["🐰", "🐶", "🐱", "🐻", "🐼", "🦊", "🐨"];
 
     function setupPwaManifestAndIcons() {
@@ -801,16 +906,14 @@
           avatar: "🐻",
           photoUrl: "",
           bio: "오늘도 차근차근 해내자!",
-          status: "☕ 휴식",
-          pledge: "오늘 계획한 분량 꼭 다 끝내고 자자!"
+          status: "☕ 휴식"
         },
         minyoung: {
           name: "민영",
           avatar: "🐶",
           photoUrl: "",
           bio: "목표 달성 가보자고",
-          status: "🔥 집중",
-          pledge: "핸드폰 멀리 두고 집중 4시간 채우기!"
+          status: "🔥 집중"
         }
       },
       categories: {
@@ -823,11 +926,11 @@
       },
       studyRecords: {},
       goals: [
-        { id: "g1", owner: "jeongeun", category: "취업 준비", text: "자소서 지원동기 초안 완성하기", done: true },
-        { id: "g2", owner: "jeongeun", category: "자격증", text: "기출문제 오답노트 2회독", done: true },
-        { id: "g3", owner: "jeongeun", category: "독서", text: "전공 추천 도서 30페이지 읽기", done: false },
-        { id: "g4", owner: "minyoung", category: "자격증", text: "모의고사 1회 시간 재고 풀기", done: true },
-        { id: "g5", owner: "minyoung", category: "취업 준비", text: "면접 예상 질문 10개 답변 정리", done: false }
+        { id: "g1", owner: "jeongeun", date: TODAY_STR, category: "취업 준비", text: "자소서 지원동기 초안 완성하기", done: true, isPrivate: false },
+        { id: "g2", owner: "jeongeun", date: TODAY_STR, category: "자격증", text: "기출문제 오답노트 2회독", done: true, isPrivate: false },
+        { id: "g3", owner: "jeongeun", date: TODAY_STR, category: "독서", text: "전공 추천 도서 30페이지 읽기", done: false, isPrivate: false },
+        { id: "g4", owner: "minyoung", date: TODAY_STR, category: "자격증", text: "모의고사 1회 시간 재고 풀기", done: true, isPrivate: false },
+        { id: "g5", owner: "minyoung", date: TODAY_STR, category: "취업 준비", text: "면접 예상 질문 10개 답변 정리", done: false, isPrivate: false }
       ],
       privateEvents: [
         { id: "pe1", owner: "jeongeun", date: TODAY_STR, category: "시험", title: "오늘의 핵심 목표 점검" }
@@ -843,21 +946,187 @@
     let pendingRole = null;
     let currentTab = "home";
 
+    let selectedGoalDate = TODAY_STR;
+    let selectedTimerDate = TODAY_STR;
+    let isGoalPrivateDraft = false;
+    let quickPickerTarget = "goals";
+    let quickPickerYear = new Date().getFullYear();
+    let quickPickerMonth = new Date().getMonth();
+
     let activeStudyCategory = "취업 준비";
     let selectedGoalCategory = "취업 준비";
     let selectedEventCategory = "자소서 마감";
 
+    // 백그라운드/종료 후에도 정확한 시간을 유지하기 위한 타임스탬프 기반 상태
     let swRunning = false;
-    let swElapsedSeconds = 0;
+    let swBaseElapsed = 0;      // 일시정지 전까지 누적된 초
+    let swStartTime = null;     // 현재 실행 시작 시각 (Date.now())
+    let swElapsedSeconds = 0;   // 현재 표시용 총 경과 초
     let swInterval = null;
 
     let pmFocusMinutes = 30;
     let pmBreakMinutes = 5;
     let pmPhase = "focus";
     let pmRemainingSeconds = 30 * 60;
+    let pmEndTime = null;       // 실행 중일 때 목표 종료 시각 (Date.now())
     let pmRunning = false;
     let pmHasStartedSession = false;
     let pmInterval = null;
+
+    function getLiveStopwatchSeconds() {
+      if (swRunning && swStartTime) {
+        return swBaseElapsed + Math.max(0, Math.floor((Date.now() - swStartTime) / 1000));
+      }
+      return swBaseElapsed;
+    }
+
+    function saveTimerPersistence() {
+      try {
+        localStorage.setItem(
+          TIMER_PERSIST_KEY,
+          JSON.stringify({
+            swRunning,
+            swBaseElapsed,
+            swStartTime,
+            activeStudyCategory,
+            pmFocusMinutes,
+            pmBreakMinutes,
+            pmPhase,
+            pmRemainingSeconds,
+            pmEndTime,
+            pmRunning,
+            pmHasStartedSession
+          })
+        );
+      } catch (e) {}
+    }
+
+    function startStopwatchTicker() {
+      clearInterval(swInterval);
+      swInterval = setInterval(() => {
+        swElapsedSeconds = getLiveStopwatchSeconds();
+        const disp = document.getElementById("sw-display");
+        if (disp) disp.textContent = formatHMS(swElapsedSeconds);
+      }, 250);
+    }
+
+    function startPomodoroTicker() {
+      clearInterval(pmInterval);
+      pmInterval = setInterval(() => {
+        syncPomodoroFromClock(true);
+      }, 250);
+    }
+
+    function syncPomodoroFromClock(notifyOnTransition = false) {
+      if (!pmRunning || !pmEndTime) return;
+      const now = Date.now();
+      let rem = Math.ceil((pmEndTime - now) / 1000);
+
+      if (rem > 0) {
+        pmRemainingSeconds = rem;
+        const disp = document.getElementById("pm-display");
+        if (disp) disp.textContent = formatMS(pmRemainingSeconds);
+        return;
+      }
+
+      // 백그라운드에 있는 동안 집중/휴식 시간이 지났을 경우 자동 전환 처리
+      if (pmPhase === "focus") {
+        const breakEndTime = pmEndTime + pmBreakMinutes * 60 * 1000;
+        if (now < breakEndTime) {
+          pmPhase = "break";
+          pmEndTime = breakEndTime;
+          pmRemainingSeconds = Math.max(1, Math.ceil((breakEndTime - now) / 1000));
+          updatePomodoroPhasePills();
+          const disp = document.getElementById("pm-display");
+          if (disp) disp.textContent = formatMS(pmRemainingSeconds);
+          saveTimerPersistence();
+          if (notifyOnTransition) {
+            showToast(`🔥 ${pmFocusMinutes}분 집중 완료! ${pmBreakMinutes}분 휴식을 시작합니다 ☕`);
+          }
+          return;
+        }
+      }
+
+      // 전체 세션 완료 시 초기화
+      resetPomodoro();
+      if (notifyOnTransition) {
+        showToast("☕ 뽀모도로 세션이 모두 종료되었습니다! 수고하셨어요!");
+      }
+    }
+
+    function syncTimersFromBackground() {
+      swElapsedSeconds = getLiveStopwatchSeconds();
+      const swDisp = document.getElementById("sw-display");
+      if (swDisp) swDisp.textContent = formatHMS(swElapsedSeconds);
+      if (pmRunning) {
+        syncPomodoroFromClock(true);
+      }
+    }
+
+    function restoreTimerPersistence() {
+      try {
+        const raw = localStorage.getItem(TIMER_PERSIST_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+
+        if (saved.activeStudyCategory) {
+          activeStudyCategory = saved.activeStudyCategory;
+        }
+
+        // 스톱워치 복원
+        swBaseElapsed = Number(saved.swBaseElapsed) || 0;
+        swStartTime = saved.swStartTime ? Number(saved.swStartTime) : null;
+        swRunning = Boolean(saved.swRunning && swStartTime);
+        swElapsedSeconds = getLiveStopwatchSeconds();
+
+        const swDisp = document.getElementById("sw-display");
+        if (swDisp) swDisp.textContent = formatHMS(swElapsedSeconds);
+        if (swRunning) {
+          const btn = document.getElementById("sw-toggle-btn");
+          if (btn) {
+            btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i><span>일시정지</span>`;
+            btn.className = "col-span-3 py-3 px-4 rounded-2xl bg-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
+          }
+          startStopwatchTicker();
+        }
+
+        // 뽀모도로 복원
+        pmFocusMinutes = Number(saved.pmFocusMinutes) || 30;
+        pmBreakMinutes = Number(saved.pmBreakMinutes) || 5;
+        pmPhase = saved.pmPhase === "break" ? "break" : "focus";
+        pmHasStartedSession = Boolean(saved.pmHasStartedSession);
+        pmEndTime = saved.pmEndTime ? Number(saved.pmEndTime) : null;
+        pmRunning = Boolean(saved.pmRunning && pmEndTime);
+        pmRemainingSeconds = Number(saved.pmRemainingSeconds) || pmFocusMinutes * 60;
+
+        if (pmHasStartedSession) {
+          document.getElementById("pm-wheel-wrapper").classList.add("hidden");
+          document.getElementById("pm-countdown-wrapper").classList.remove("hidden");
+          updatePomodoroPhasePills();
+          const pmBtn = document.getElementById("pm-toggle-btn");
+
+          if (pmRunning) {
+            pmBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i><span>일시정지</span>`;
+            pmBtn.className = "col-span-3 py-3 px-4 rounded-2xl bg-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
+            syncPomodoroFromClock(false);
+            if (pmRunning) {
+              startPomodoroTicker();
+            }
+          } else {
+            document.getElementById("pm-display").textContent = formatMS(pmRemainingSeconds);
+            pmBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>계속하기</span>`;
+            pmBtn.className = "col-span-3 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
+          }
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        syncTimersFromBackground();
+      }
+    });
+    window.addEventListener("focus", syncTimersFromBackground);
 
     const nowObj = new Date();
     let calYear = nowObj.getFullYear();
@@ -879,6 +1148,19 @@
       messagingSenderId: "128560139829",
       appId: "1:128560139829:web:02155b18dbab86a88d6b7c"
     };
+
+    function normalizeGoalDates(goalsList) {
+      return (goalsList || []).map((g) => ({
+        ...g,
+        date: g.date || TODAY_STR,
+        isPrivate: Boolean(g.isPrivate)
+      }));
+    }
+
+    function isGoalVisibleToViewer(goal, viewerKey) {
+      if (!goal.isPrivate) return true;
+      return goal.owner === viewerKey;
+    }
 
     async function initFirebaseSync() {
       try {
@@ -922,7 +1204,7 @@
                   minyoung: data.attendance?.minyoung || []
                 },
                 studyRecords: data.studyRecords || DEFAULT_STATE.studyRecords,
-                goals: data.goals || DEFAULT_STATE.goals,
+                goals: normalizeGoalDates(data.goals || DEFAULT_STATE.goals),
                 privateEvents: data.privateEvents || DEFAULT_STATE.privateEvents,
                 comments: data.comments || DEFAULT_STATE.comments
               };
@@ -969,11 +1251,29 @@
             categories: {
               jeongeun: parsed.categories?.jeongeun || [...DEFAULT_STATE.categories.jeongeun],
               minyoung: parsed.categories?.minyoung || [...DEFAULT_STATE.categories.minyoung]
-            }
+            },
+            goals: normalizeGoalDates(parsed.goals || DEFAULT_STATE.goals)
           };
         }
       } catch (e) {}
     }
+
+    setInterval(() => {
+      const latestToday = getLocalTodayStr();
+      if (latestToday !== TODAY_STR) {
+        const wasOnPreviousGoalToday = selectedGoalDate === TODAY_STR;
+        const wasOnPreviousTimerToday = selectedTimerDate === TODAY_STR;
+        TODAY_STR = latestToday;
+        if (wasOnPreviousGoalToday) {
+          selectedGoalDate = TODAY_STR;
+        }
+        if (wasOnPreviousTimerToday) {
+          selectedTimerDate = TODAY_STR;
+        }
+        selectedCalDate = TODAY_STR;
+        renderAll();
+      }
+    }, 15000);
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1031,6 +1331,102 @@
         total: dayRec[userKey].total || 0,
         byCategory: dayRec[userKey].byCategory || {}
       };
+    }
+
+    function addDaysToDateStr(dateStr, deltaDays) {
+      const d = new Date(dateStr + "T00:00:00");
+      d.setDate(d.getDate() + deltaDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatKoreanDateWithDow(dateStr) {
+      const [yy, mm, dd] = dateStr.split("-");
+      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+      const dow = dayNames[new Date(dateStr + "T00:00:00").getDay()];
+      return `${yy}년 ${Number(mm)}월 ${Number(dd)}일 (${dow})`;
+    }
+
+    window.openQuickDatePicker = function(target) {
+      quickPickerTarget = target;
+      const baseDateStr = target === "goals" ? selectedGoalDate : selectedTimerDate;
+      const [yy, mm] = baseDateStr.split("-");
+      quickPickerYear = Number(yy);
+      quickPickerMonth = Number(mm) - 1;
+      document.getElementById("quick-date-modal").classList.remove("hidden");
+      renderQuickDatePicker();
+    };
+
+    window.closeQuickDatePicker = function() {
+      document.getElementById("quick-date-modal").classList.add("hidden");
+    };
+
+    window.changeQuickPickerMonth = function(delta) {
+      quickPickerMonth += delta;
+      if (quickPickerMonth < 0) {
+        quickPickerMonth = 11;
+        quickPickerYear -= 1;
+      } else if (quickPickerMonth > 11) {
+        quickPickerMonth = 0;
+        quickPickerYear += 1;
+      }
+      renderQuickDatePicker();
+    };
+
+    window.selectQuickPickerDate = function(dateStr) {
+      if (quickPickerTarget === "goals") {
+        selectedGoalDate = dateStr;
+        closeQuickDatePicker();
+        renderGoals();
+      } else {
+        selectedTimerDate = dateStr;
+        closeQuickDatePicker();
+        renderTimerTab();
+        if (dateStr === TODAY_STR) {
+          setTimeout(() => syncWheelScrollPositions(), 20);
+        }
+      }
+      lucide.createIcons();
+    };
+
+    function renderQuickDatePicker() {
+      document.getElementById("quick-picker-month-title").textContent = `${quickPickerYear}년 ${quickPickerMonth + 1}월`;
+      const firstDay = new Date(quickPickerYear, quickPickerMonth, 1).getDay();
+      const daysInMonth = new Date(quickPickerYear, quickPickerMonth + 1, 0).getDate();
+      const activeDateStr = quickPickerTarget === "goals" ? selectedGoalDate : selectedTimerDate;
+      const isJ = myUser === "jeongeun";
+      const grid = document.getElementById("quick-picker-grid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div class="h-9"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mStr = String(quickPickerMonth + 1).padStart(2, "0");
+        const dStr = String(d).padStart(2, "0");
+        const dateStr = `${quickPickerYear}-${mStr}-${dStr}`;
+        const isSelected = dateStr === activeDateStr;
+        const isToday = dateStr === TODAY_STR;
+
+        const btnClass = isSelected
+          ? isJ
+            ? "bg-[#0EA5E9] text-white font-extrabold shadow-2xs"
+            : "bg-[#10B981] text-white font-extrabold shadow-2xs"
+          : isToday
+          ? "bg-slate-100 text-slate-900 font-extrabold"
+          : "hover:bg-slate-50 text-slate-700 font-semibold";
+
+        grid.innerHTML += `
+          <button type="button" onclick="selectQuickPickerDate('${dateStr}')"
+            class="h-9 rounded-xl flex items-center justify-center text-xs transition ${btnClass}">
+            ${d}
+          </button>
+        `;
+      }
+      lucide.createIcons();
     }
 
     window.selectInitialRole = function(role) {
@@ -1096,6 +1492,7 @@
         syncDraftProfileFromState();
       }
       if (tabName === "timer") {
+        syncTimersFromBackground();
         setTimeout(() => {
           syncWheelScrollPositions();
         }, 30);
@@ -1237,14 +1634,22 @@
         .join("");
     }
 
-    window.handleSavePledge = function(e) {
-      e.preventDefault();
-      if (!myUser) return;
-      const val = document.getElementById("goal-pledge-input").value.trim();
-      appState.profiles[myUser].pledge = val || "오늘도 화이팅!";
-      persistState();
-      renderAll();
-      showToast("오늘의 다짐이 저장되어 홈에 반영되었습니다!");
+    window.changeGoalDate = function(deltaDays) {
+      selectedGoalDate = addDaysToDateStr(selectedGoalDate, deltaDays);
+      renderGoals();
+      lucide.createIcons();
+    };
+
+    window.resetGoalDateToToday = function() {
+      selectedGoalDate = TODAY_STR;
+      renderGoals();
+      lucide.createIcons();
+    };
+
+    window.toggleGoalPrivateMode = function() {
+      isGoalPrivateDraft = !isGoalPrivateDraft;
+      renderGoals();
+      lucide.createIcons();
     };
 
     window.toggleGoalAddCategoryInput = function() {
@@ -1270,6 +1675,7 @@
       appState.categories[myUser] = [...list, name];
       selectedGoalCategory = name;
       activeStudyCategory = name;
+      saveTimerPersistence();
       input.value = "";
       document.getElementById("goal-add-category-form").classList.add("hidden");
       persistState();
@@ -1294,12 +1700,20 @@
 
       appState.goals = [
         ...appState.goals,
-        { id: "g_" + Date.now(), owner: myUser, category: catToUse, text, done: false }
+        {
+          id: "g_" + Date.now(),
+          owner: myUser,
+          date: selectedGoalDate,
+          category: catToUse,
+          text,
+          done: false,
+          isPrivate: isGoalPrivateDraft
+        }
       ];
       input.value = "";
       persistState();
       renderAll();
-      showToast("할 일이 추가되었습니다!");
+      showToast(isGoalPrivateDraft ? "🔒 나만 보는 할 일이 추가되었습니다!" : "할 일이 추가되었습니다!");
     };
 
     window.toggleGoalDone = function(goalId) {
@@ -1325,15 +1739,39 @@
     function renderGoals() {
       if (!myUser) return;
       const isJ = myUser === "jeongeun";
-      const myProf = appState.profiles[myUser];
       const myCats = appState.categories[myUser] || ["취업 준비", "자격증", "독서"];
 
-      const pledgeInput = document.getElementById("goal-pledge-input");
-      if (document.activeElement !== pledgeInput) {
-        pledgeInput.value = myProf.pledge || "";
+      document.getElementById("goal-date-display").textContent = formatKoreanDateWithDow(selectedGoalDate);
+      const badgeEl = document.getElementById("goal-date-badge");
+      const todayBtnEl = document.getElementById("goal-today-btn");
+      const formTitleEl = document.getElementById("goal-form-title");
+
+      if (selectedGoalDate === TODAY_STR) {
+        badgeEl.textContent = "오늘";
+        badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+          isJ ? "bg-[#EBF7FE] text-[#0EA5E9]" : "bg-[#ECFDF5] text-[#10B981]"
+        }`;
+        todayBtnEl.classList.add("hidden");
+        formTitleEl.textContent = "오늘 할 일 추가";
+      } else {
+        const isPast = selectedGoalDate < TODAY_STR;
+        badgeEl.textContent = isPast ? "이전 기록" : "예정";
+        badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+          isPast ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-700"
+        }`;
+        todayBtnEl.classList.remove("hidden");
+        const [, mm, dd] = selectedGoalDate.split("-");
+        formTitleEl.textContent = `${Number(mm)}월 ${Number(dd)}일 할 일 추가`;
       }
-      const pledgeBtn = document.getElementById("goal-pledge-save-btn");
-      pledgeBtn.className = `px-4 py-2.5 rounded-xl ${isJ ? "bg-[#0EA5E9]" : "bg-[#10B981]"} hover:opacity-95 active:scale-95 text-white text-xs font-bold shrink-0 transition`;
+
+      const privBtn = document.getElementById("goal-private-toggle-btn");
+      if (isGoalPrivateDraft) {
+        privBtn.className = "px-2.5 py-1 rounded-full bg-slate-800 text-white text-[11px] font-extrabold flex items-center gap-1 transition shadow-2xs";
+        privBtn.innerHTML = `<i data-lucide="lock" class="w-3 h-3"></i><span>나만 보기</span>`;
+      } else {
+        privBtn.className = "px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-[11px] font-extrabold flex items-center gap-1 transition";
+        privBtn.innerHTML = `<i data-lucide="globe" class="w-3 h-3"></i><span>전체 공유</span>`;
+      }
 
       const toggleCatBtn = document.getElementById("goal-add-cat-toggle-btn");
       toggleCatBtn.className = `text-[11px] font-extrabold ${isJ ? "text-[#0EA5E9]" : "text-[#10B981]"} hover:underline flex items-center gap-0.5`;
@@ -1369,14 +1807,16 @@
       const renderOwnerGoalList = (ownerKey, listId, progId, headerId) => {
         const ownerProf = appState.profiles[ownerKey];
         document.getElementById(headerId).textContent = `${ownerProf.name} 목표`;
-        const items = appState.goals.filter((g) => g.owner === ownerKey);
+        const items = appState.goals.filter(
+          (g) => g.owner === ownerKey && (g.date || TODAY_STR) === selectedGoalDate && isGoalVisibleToViewer(g, myUser)
+        );
         const doneCount = items.filter((g) => g.done).length;
         const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
         document.getElementById(progId).textContent = `${pct}% 달성`;
 
         const container = document.getElementById(listId);
         if (items.length === 0) {
-          container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">등록된 할 일이 없습니다.</div>`;
+          container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">이 날짜에 등록된 할 일이 없습니다.</div>`;
           return;
         }
 
@@ -1397,6 +1837,11 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold ${tagColor}">${g.category || "기타"}</span>
+                    ${
+                      g.isPrivate
+                        ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-extrabold shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i>나만 보기</span>`
+                        : ""
+                    }
                     <span class="text-xs font-semibold truncate ${g.done ? "line-through text-slate-400" : "text-slate-800"}">${g.text}</span>
                   </div>
                 </div>
@@ -1417,6 +1862,19 @@
       renderOwnerGoalList("jeongeun", "jeongeun-goals-list", "jeongeun-goals-progress", "jeongeun-goals-header");
       renderOwnerGoalList("minyoung", "minyoung-goals-list", "minyoung-goals-progress", "minyoung-goals-header");
     }
+
+    window.changeTimerDate = function(deltaDays) {
+      selectedTimerDate = addDaysToDateStr(selectedTimerDate, deltaDays);
+      renderTimerTab();
+      lucide.createIcons();
+    };
+
+    window.resetTimerDateToToday = function() {
+      selectedTimerDate = TODAY_STR;
+      renderTimerTab();
+      setTimeout(() => syncWheelScrollPositions(), 20);
+      lucide.createIcons();
+    };
 
     window.toggleAddCategoryInput = function() {
       const form = document.getElementById("add-category-form");
@@ -1441,6 +1899,7 @@
       appState.categories[myUser] = [...list, name];
       activeStudyCategory = name;
       selectedGoalCategory = name;
+      saveTimerPersistence();
       input.value = "";
       document.getElementById("add-category-form").classList.add("hidden");
       persistState();
@@ -1462,6 +1921,7 @@
       if (selectedGoalCategory === catName) {
         selectedGoalCategory = appState.categories[myUser][0];
       }
+      saveTimerPersistence();
       persistState();
       renderAll();
       showToast(`'${catName}' 카테고리가 삭제되었습니다.`);
@@ -1469,6 +1929,7 @@
 
     window.selectStudyCategory = function(catName) {
       activeStudyCategory = catName;
+      saveTimerPersistence();
       renderTimerTab();
     };
 
@@ -1476,17 +1937,36 @@
       const btn = document.getElementById("sw-toggle-btn");
       if (!swRunning) {
         swRunning = true;
+        swStartTime = Date.now();
+        saveTimerPersistence();
         btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i><span>일시정지</span>`;
-        btn.className = "col-span-3 py-3 px-4 rounded-2xl bg-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
+        btn.className = "col-span-3 py-3 px-3 rounded-2xl bg-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
         lucide.createIcons();
-        swInterval = setInterval(() => {
-          swElapsedSeconds += 1;
-          document.getElementById("sw-display").textContent = formatHMS(swElapsedSeconds);
-        }, 1000);
+        startStopwatchTicker();
       } else {
+        swBaseElapsed = getLiveStopwatchSeconds();
+        swElapsedSeconds = swBaseElapsed;
+        swStartTime = null;
         swRunning = false;
         clearInterval(swInterval);
+        saveTimerPersistence();
         updateStopwatchButtonAppearance();
+      }
+    };
+
+    window.resetStopwatch = function() {
+      const currentTotalSec = getLiveStopwatchSeconds();
+      swRunning = false;
+      swBaseElapsed = 0;
+      swStartTime = null;
+      swElapsedSeconds = 0;
+      clearInterval(swInterval);
+      const disp = document.getElementById("sw-display");
+      if (disp) disp.textContent = "00:00:00";
+      saveTimerPersistence();
+      updateStopwatchButtonAppearance();
+      if (currentTotalSec > 0) {
+        showToast("스톱워치가 00:00:00으로 초기화되었습니다.");
       }
     };
 
@@ -1495,17 +1975,18 @@
       if (swRunning) return;
       const bg = myUser === "minyoung" ? "bg-[#10B981]" : "bg-[#0EA5E9]";
       btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>${swElapsedSeconds > 0 ? "계속하기" : "스톱워치 시작"}</span>`;
-      btn.className = `col-span-3 py-3 px-4 rounded-2xl ${bg} hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition`;
+      btn.className = `col-span-3 py-3 px-3 rounded-2xl ${bg} hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition`;
       lucide.createIcons();
     }
 
     window.saveStopwatchSession = function() {
       if (!myUser) return;
-      if (swElapsedSeconds < 10) {
+      const currentTotalSec = getLiveStopwatchSeconds();
+      if (currentTotalSec < 10) {
         showToast("10초 이상 측정 후 누적 저장할 수 있어요!");
         return;
       }
-      const addMins = Math.max(1, Math.round(swElapsedSeconds / 60));
+      const addMins = Math.max(1, Math.round(currentTotalSec / 60));
       if (!appState.studyRecords[TODAY_STR]) {
         appState.studyRecords[TODAY_STR] = {
           jeongeun: { total: 0, byCategory: {} },
@@ -1522,9 +2003,13 @@
       rec.byCategory[activeStudyCategory] = (rec.byCategory[activeStudyCategory] || 0) + addMins;
 
       swRunning = false;
+      swBaseElapsed = 0;
+      swStartTime = null;
       clearInterval(swInterval);
       swElapsedSeconds = 0;
       document.getElementById("sw-display").textContent = "00:00:00";
+      selectedTimerDate = TODAY_STR;
+      saveTimerPersistence();
 
       persistState();
       renderAll();
@@ -1595,6 +2080,7 @@
           pmRemainingSeconds = pmFocusMinutes * 60;
         }
         highlightWheelItems(wheel, clamped);
+        saveTimerPersistence();
       }
     };
 
@@ -1609,14 +2095,21 @@
           pmRemainingSeconds = pmBreakMinutes * 60;
         }
         highlightWheelItems(wheel, clamped);
+        saveTimerPersistence();
       }
     };
 
     window.switchPomodoroPhase = function(phase) {
       pmPhase = phase;
       pmRemainingSeconds = (phase === "focus" ? pmFocusMinutes : pmBreakMinutes) * 60;
+      if (pmRunning) {
+        pmEndTime = Date.now() + pmRemainingSeconds * 1000;
+      } else {
+        pmEndTime = null;
+      }
       document.getElementById("pm-display").textContent = formatMS(pmRemainingSeconds);
       updatePomodoroPhasePills();
+      saveTimerPersistence();
     };
 
     function updatePomodoroPhasePills() {
@@ -1639,6 +2132,9 @@
       if (!pmRunning) {
         pmRunning = true;
         pmHasStartedSession = true;
+        pmEndTime = Date.now() + pmRemainingSeconds * 1000;
+        saveTimerPersistence();
+
         document.getElementById("pm-wheel-wrapper").classList.add("hidden");
         document.getElementById("pm-countdown-wrapper").classList.remove("hidden");
         updatePomodoroPhasePills();
@@ -1648,26 +2144,16 @@
         btn.className = "col-span-3 py-3 px-4 rounded-2xl bg-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
         lucide.createIcons();
 
-        pmInterval = setInterval(() => {
-          if (pmRemainingSeconds > 0) {
-            pmRemainingSeconds -= 1;
-            document.getElementById("pm-display").textContent = formatMS(pmRemainingSeconds);
-          } else {
-            if (pmPhase === "focus") {
-              pmPhase = "break";
-              pmRemainingSeconds = pmBreakMinutes * 60;
-              updatePomodoroPhasePills();
-              document.getElementById("pm-display").textContent = formatMS(pmRemainingSeconds);
-              showToast(`🔥 ${pmFocusMinutes}분 집중 완료! ${pmBreakMinutes}분 휴식을 시작합니다 ☕`);
-            } else {
-              resetPomodoro();
-              showToast("☕ 휴식 시간이 종료되었습니다! 수고하셨어요!");
-            }
-          }
-        }, 1000);
+        startPomodoroTicker();
       } else {
+        if (pmEndTime) {
+          pmRemainingSeconds = Math.max(0, Math.ceil((pmEndTime - Date.now()) / 1000));
+        }
+        pmEndTime = null;
         pmRunning = false;
         clearInterval(pmInterval);
+        saveTimerPersistence();
+
         btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>계속하기</span>`;
         btn.className = "col-span-3 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition";
         lucide.createIcons();
@@ -1678,8 +2164,10 @@
       pmRunning = false;
       pmHasStartedSession = false;
       pmPhase = "focus";
+      pmEndTime = null;
       clearInterval(pmInterval);
       pmRemainingSeconds = pmFocusMinutes * 60;
+      saveTimerPersistence();
 
       document.getElementById("pm-countdown-wrapper").classList.add("hidden");
       document.getElementById("pm-wheel-wrapper").classList.remove("hidden");
@@ -1695,17 +2183,59 @@
       if (!myUser) return;
       const isJ = myUser === "jeongeun";
       const partnerKey = isJ ? "minyoung" : "jeongeun";
+      const myProf = appState.profiles[myUser];
       const myCats = appState.categories[myUser] || ["취업 준비", "자격증", "독서"];
+      const isTodayView = selectedTimerDate === TODAY_STR;
 
       if (!myCats.includes(activeStudyCategory)) {
         activeStudyCategory = myCats[0] || "취업 준비";
       }
 
+      document.getElementById("timer-date-display").textContent = formatKoreanDateWithDow(selectedTimerDate);
+      const timerBadgeEl = document.getElementById("timer-date-badge");
+      const timerTodayBtnEl = document.getElementById("timer-today-btn");
+      const [, tMm, tDd] = selectedTimerDate.split("-");
+      const shortDateLabel = `${Number(tMm)}월 ${Number(tDd)}일`;
+
+      if (isTodayView) {
+        timerBadgeEl.textContent = "오늘";
+        timerBadgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+          isJ ? "bg-[#EBF7FE] text-[#0EA5E9]" : "bg-[#ECFDF5] text-[#10B981]"
+        }`;
+        timerTodayBtnEl.classList.add("hidden");
+      } else {
+        const isPast = selectedTimerDate < TODAY_STR;
+        timerBadgeEl.textContent = isPast ? "이전 기록" : "예정";
+        timerBadgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+          isPast ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-700"
+        }`;
+        timerTodayBtnEl.classList.remove("hidden");
+      }
+
       document.getElementById("sw-badge-dot").className = `w-2.5 h-2.5 rounded-full ${isJ ? "bg-[#0EA5E9]" : "bg-[#10B981]"}`;
-      const myTodayRec = getUserStudyRecord(TODAY_STR, myUser);
+      document.getElementById("sw-panel-title").textContent = isTodayView
+        ? "스톱워치"
+        : `${myProf.name}의 ${shortDateLabel} 학습 기록`;
+      document.getElementById("sw-cumulative-label").textContent = isTodayView ? "오늘 누적" : `${shortDateLabel} 누적`;
+
+      const myDateRec = getUserStudyRecord(selectedTimerDate, myUser);
       const cumEl = document.getElementById("sw-cumulative-display");
-      cumEl.textContent = formatMinutesKo(myTodayRec.total);
+      cumEl.textContent = formatMinutesKo(myDateRec.total);
       cumEl.className = `font-extrabold ${isJ ? "text-[#0EA5E9]" : "text-[#10B981]"}`;
+
+      const swControlsEl = document.getElementById("sw-live-controls");
+      const swBreakdownWrap = document.getElementById("sw-breakdown-wrapper");
+      const pmPanelCard = document.getElementById("pm-panel-card");
+
+      if (isTodayView) {
+        swControlsEl.classList.remove("hidden");
+        swBreakdownWrap.classList.add("pt-3", "border-t", "border-slate-100");
+        pmPanelCard.classList.remove("hidden");
+      } else {
+        swControlsEl.classList.add("hidden");
+        swBreakdownWrap.classList.remove("pt-3", "border-t", "border-slate-100");
+        pmPanelCard.classList.add("hidden");
+      }
 
       const chipsEl = document.getElementById("sw-category-chips");
       chipsEl.innerHTML = myCats
@@ -1731,10 +2261,10 @@
       updateStopwatchButtonAppearance();
 
       const myBreakdownEl = document.getElementById("my-category-breakdown");
-      const allMyKeys = Array.from(new Set([...myCats]));
+      const allMyKeys = Array.from(new Set([...myCats, ...Object.keys(myDateRec.byCategory || {})]));
       myBreakdownEl.innerHTML = allMyKeys
         .map((cat) => {
-          const mins = myTodayRec.byCategory[cat] || 0;
+          const mins = myDateRec.byCategory[cat] || 0;
           return `
             <div class="rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 flex items-center justify-between">
               <span class="text-[11px] font-bold text-slate-600 truncate">${cat}</span>
@@ -1745,7 +2275,7 @@
         .join("");
 
       const pProf = appState.profiles[partnerKey];
-      const pRec = getUserStudyRecord(TODAY_STR, partnerKey);
+      const pRec = getUserStudyRecord(selectedTimerDate, partnerKey);
       const pCats = appState.categories[partnerKey] || ["취업 준비", "자격증", "독서"];
       const pIsJ = partnerKey === "jeongeun";
 
@@ -1758,14 +2288,18 @@
       pAvatarEl.className = `w-8 h-8 rounded-full bg-white border ${pIsJ ? "border-[#BAE3FC]" : "border-[#A7F3D0]"} flex items-center justify-center p-1 overflow-hidden`;
       pAvatarEl.innerHTML = renderAvatarNode(pProf);
 
-      document.getElementById("partner-timer-title").textContent = `${pProf.name}의 오늘 누적 학습 시간`;
-      document.getElementById("partner-timer-status-sub").textContent = `현재 상태: ${normalizeStatusLabel(pProf.status)}`;
+      document.getElementById("partner-timer-title").textContent = isTodayView
+        ? `${pProf.name}의 오늘 누적 학습 시간`
+        : `${pProf.name}의 ${shortDateLabel} 누적 학습 시간`;
+      document.getElementById("partner-timer-status-sub").textContent = isTodayView
+        ? `현재 상태: ${normalizeStatusLabel(pProf.status)}`
+        : `${selectedTimerDate} 학습 기록`;
 
       const pTotalEl = document.getElementById("partner-timer-total");
       pTotalEl.textContent = formatMinutesKo(pRec.total);
       pTotalEl.className = `text-base font-extrabold tabular-nums ${pIsJ ? "text-[#0EA5E9]" : "text-[#10B981]"}`;
 
-      const pAllKeys = Array.from(new Set([...pCats]));
+      const pAllKeys = Array.from(new Set([...pCats, ...Object.keys(pRec.byCategory || {})]));
       document.getElementById("partner-category-breakdown").innerHTML = pAllKeys
         .map((cat) => {
           const mins = pRec.byCategory[cat] || 0;
@@ -1897,15 +2431,77 @@
         `;
       }
 
-      const [yy, mm, dd] = selectedCalDate.split("-");
-      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
-      const dow = dayNames[new Date(selectedCalDate + "T00:00:00").getDay()];
-      document.getElementById("selected-date-heading").textContent = `${yy}년 ${Number(mm)}월 ${Number(dd)}일 (${dow})`;
+      document.getElementById("selected-date-heading").textContent = formatKoreanDateWithDow(selectedCalDate);
 
       const jAtt = jAttSet.has(selectedCalDate);
       const mAtt = mAttSet.has(selectedCalDate);
       document.getElementById("selected-date-att-summary").textContent =
         `${appState.profiles.jeongeun.name} ${jAtt ? "출석 완료" : "미출석"} · ${appState.profiles.minyoung.name} ${mAtt ? "출석 완료" : "미출석"}`;
+
+      const jDayStudy = getUserStudyRecord(selectedCalDate, "jeongeun");
+      const mDayStudy = getUserStudyRecord(selectedCalDate, "minyoung");
+      document.getElementById("cal-study-name-jeongeun").textContent = `${appState.profiles.jeongeun.name} 누적`;
+      document.getElementById("cal-study-time-jeongeun").textContent = formatMinutesKo(jDayStudy.total);
+      document.getElementById("cal-study-name-minyoung").textContent = `${appState.profiles.minyoung.name} 누적`;
+      document.getElementById("cal-study-time-minyoung").textContent = formatMinutesKo(mDayStudy.total);
+
+      const dayGoals = (appState.goals || []).filter(
+        (g) => (g.date || TODAY_STR) === selectedCalDate && isGoalVisibleToViewer(g, myUser)
+      );
+      const jDayGoals = dayGoals.filter((g) => g.owner === "jeongeun");
+      const mDayGoals = dayGoals.filter((g) => g.owner === "minyoung");
+      const totalDone = dayGoals.filter((g) => g.done).length;
+
+      document.getElementById("cal-goals-summary-count").textContent =
+        dayGoals.length > 0 ? `총 ${dayGoals.length}개 중 ${totalDone}개 완료` : "";
+
+      const calGoalsContainer = document.getElementById("selected-date-goals-list");
+      if (dayGoals.length === 0) {
+        calGoalsContainer.innerHTML = `<div class="text-xs text-slate-400 py-1">이 날짜에 등록된 체크리스트가 없습니다.</div>`;
+      } else {
+        const renderCalOwnerGoals = (ownerKey, list) => {
+          if (list.length === 0) return "";
+          const isJOwner = ownerKey === "jeongeun";
+          const ownerName = appState.profiles[ownerKey].name;
+          const badgeCls = isJOwner ? "bg-[#0EA5E9] text-white" : "bg-[#10B981] text-white";
+          const checkBg = isJOwner ? "bg-[#0EA5E9] border-[#0EA5E9]" : "bg-[#10B981] border-[#10B981]";
+          const boxBg = isJOwner ? "bg-[#EBF7FE]/45 border-[#BAE3FC]/70" : "bg-[#ECFDF5]/45 border-[#A7F3D0]/70";
+          const doneCnt = list.filter((g) => g.done).length;
+
+          return `
+            <div class="rounded-xl border ${boxBg} p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${ownerName}</span>
+                <span class="text-[10px] font-bold text-slate-500">${doneCnt}/${list.length} 완료</span>
+              </div>
+              <div class="space-y-1">
+                ${list
+                  .map(
+                    (g) => `
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${
+                        g.done ? `${checkBg} text-white` : "border-slate-300 bg-white"
+                      }">
+                        ${g.done ? `<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>` : ""}
+                      </span>
+                      <span class="text-[10px] font-bold text-slate-400 shrink-0">[${g.category || "기타"}]</span>
+                      ${
+                        g.isPrivate
+                          ? `<span class="inline-flex items-center gap-0.5 px-1 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-extrabold shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i>나만 보기</span>`
+                          : ""
+                      }
+                      <span class="truncate font-medium ${g.done ? "line-through text-slate-400" : "text-slate-700"}">${g.text}</span>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        };
+        calGoalsContainer.innerHTML =
+          renderCalOwnerGoals("jeongeun", jDayGoals) + renderCalOwnerGoals("minyoung", mDayGoals);
+      }
 
       const dayMyEvents = myEvents.filter((ev) => ev.date === selectedCalDate);
       const dayEvContainer = document.getElementById("selected-date-private-events");
@@ -1933,25 +2529,21 @@
       const ddayContainer = document.getElementById("calendar-dday-list");
       const sortedMyEvents = [...myEvents].sort((a, b) => a.date.localeCompare(b.date));
       if (sortedMyEvents.length === 0) {
-        ddayContainer.innerHTML = `<div class="text-center py-3 text-xs text-slate-400">등록된 일정이 없습니다.</div>`;
+        ddayContainer.innerHTML = `<div class="text-center py-2 text-[11px] text-slate-400">등록된 일정이 없습니다.</div>`;
       } else {
         ddayContainer.innerHTML = sortedMyEvents
           .map((ev) => {
             const badge = getDDayBadgeText(ev.date);
             const isPast = badge.startsWith("D+");
             return `
-              <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-100 px-3 py-2.5">
-                <div class="min-w-0 flex items-center gap-2">
-                  <span class="text-[#EAB308] text-xs shrink-0">◆</span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span class="px-1.5 py-0.5 rounded bg-amber-100/80 text-amber-800 text-[10px] font-extrabold shrink-0">${ev.category || "기타"}</span>
-                      <span class="text-xs font-bold text-slate-800 truncate">${ev.title}</span>
-                    </div>
-                    <div class="text-[10px] text-slate-400 mt-0.5">${ev.date}</div>
-                  </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50/90 border border-slate-100 px-2.5 py-1.5">
+                <div class="min-w-0 flex items-center gap-1.5">
+                  <span class="text-[#EAB308] text-[10px] shrink-0">◆</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-100/80 text-amber-800 text-[9px] font-extrabold shrink-0">${ev.category || "기타"}</span>
+                  <span class="text-[11px] font-bold text-slate-800 truncate">${ev.title}</span>
+                  <span class="text-[10px] text-slate-400 shrink-0">${ev.date.slice(5)}</span>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
                   isPast ? "bg-slate-200 text-slate-500" : "bg-amber-100 text-amber-800"
                 }">${badge}</span>
               </div>
@@ -2135,7 +2727,9 @@
         checkinBtn.className = "px-4 py-2.5 rounded-2xl bg-[#E11D48] hover:opacity-95 active:scale-95 text-white text-xs font-extrabold shadow-xs transition";
       }
 
-      const jGoals = appState.goals.filter((g) => g.owner === "jeongeun");
+      const jGoals = appState.goals.filter(
+        (g) => g.owner === "jeongeun" && (g.date || TODAY_STR) === TODAY_STR && isGoalVisibleToViewer(g, myUser)
+      );
       const jDoneCnt = jGoals.filter((g) => g.done).length;
       const jPct = jGoals.length ? Math.round((jDoneCnt / jGoals.length) * 100) : 0;
       const jStudyRec = getUserStudyRecord(TODAY_STR, "jeongeun");
@@ -2146,7 +2740,9 @@
       document.getElementById("home-bar-jeongeun").style.width = `${jPct}%`;
       document.getElementById("home-time-jeongeun").textContent = formatMinutesKo(jStudyRec.total);
 
-      const mGoals = appState.goals.filter((g) => g.owner === "minyoung");
+      const mGoals = appState.goals.filter(
+        (g) => g.owner === "minyoung" && (g.date || TODAY_STR) === TODAY_STR && isGoalVisibleToViewer(g, myUser)
+      );
       const mDoneCnt = mGoals.filter((g) => g.done).length;
       const mPct = mGoals.length ? Math.round((mDoneCnt / mGoals.length) * 100) : 0;
       const mStudyRec = getUserStudyRecord(TODAY_STR, "minyoung");
@@ -2156,11 +2752,6 @@
       document.getElementById("home-pct-minyoung").textContent = `${mPct}%`;
       document.getElementById("home-bar-minyoung").style.width = `${mPct}%`;
       document.getElementById("home-time-minyoung").textContent = formatMinutesKo(mStudyRec.total);
-
-      document.getElementById("home-pledge-name-jeongeun").textContent = appState.profiles.jeongeun.name;
-      document.getElementById("home-pledge-text-jeongeun").textContent = appState.profiles.jeongeun.pledge || "오늘도 화이팅!";
-      document.getElementById("home-pledge-name-minyoung").textContent = appState.profiles.minyoung.name;
-      document.getElementById("home-pledge-text-minyoung").textContent = appState.profiles.minyoung.pledge || "오늘도 화이팅!";
 
       const chatSubmitBtn = document.getElementById("home-chat-submit-btn");
       chatSubmitBtn.className = `px-4 py-2.5 rounded-xl ${
@@ -2179,6 +2770,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       setupPwaManifestAndIcons();
       loadLocalBackup();
+      restoreTimerPersistence();
       initPomodoroWheels();
       if (myUser) {
         syncDraftProfileFromState();
