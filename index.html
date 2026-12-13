@@ -320,13 +320,27 @@
         <div class="rounded-[22px] bg-slate-50/90 border border-slate-200/70 p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-800">💬 수다 떨기</h3>
-            <span id="chat-count-label" class="text-[11px] font-semibold text-slate-400">댓글 2개</span>
           </div>
 
           <div id="home-chat-list" class="space-y-2 max-h-56 overflow-y-auto no-scrollbar pr-0.5"></div>
 
+          <div id="chat-draft-photo-preview" class="hidden relative inline-block">
+            <img id="chat-draft-photo-img" src="" alt="첨부 사진 미리보기" class="h-20 w-auto rounded-xl border border-slate-200 object-cover shadow-2xs" />
+            <button type="button" onclick="clearChatDraftPhoto()"
+              class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center shadow-xs"
+              aria-label="첨부 사진 취소">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+          </div>
+
           <form onsubmit="handlePostComment(event)" class="flex items-center gap-2 pt-1">
-            <input id="home-chat-input" type="text" placeholder="친구에게 댓글 남기기..."
+            <label for="home-chat-photo-input"
+              class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-500 flex items-center justify-center cursor-pointer shrink-0 transition"
+              title="사진 첨부">
+              <i data-lucide="image" class="w-4 h-4"></i>
+            </label>
+            <input id="home-chat-photo-input" type="file" accept="image/*" onchange="handleChatPhotoSelect(event)" class="hidden" />
+            <input id="home-chat-input" type="text" placeholder="친구에게 댓글이나 사진 남기기..."
               class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-400 transition" />
             <button id="home-chat-submit-btn" type="submit"
               class="px-4 py-2.5 rounded-xl bg-[#0EA5E9] hover:opacity-95 active:scale-95 text-white text-xs font-bold shrink-0 transition">
@@ -406,26 +420,28 @@
           </form>
         </div>
 
-        <!-- 정은 목표 -->
-        <div class="rounded-[22px] bg-gradient-to-b from-[#EBF7FE]/60 to-white border border-[#BAE3FC] p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="jeongeun-goals-header" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#0EA5E9] text-white">
-              정은 목표
-            </span>
-            <span id="jeongeun-goals-progress" class="text-xs font-extrabold text-[#0EA5E9]">0% 달성</span>
+        <div id="goals-cards-wrapper" class="flex flex-col gap-4">
+          <!-- 정은 목표 -->
+          <div id="jeongeun-goals-card" class="rounded-[22px] bg-gradient-to-b from-[#EBF7FE]/60 to-white border border-[#BAE3FC] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="jeongeun-goals-header" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#0EA5E9] text-white">
+                정은 목표
+              </span>
+              <span id="jeongeun-goals-progress" class="text-xs font-extrabold text-[#0EA5E9]">0% 달성</span>
+            </div>
+            <div id="jeongeun-goals-list" class="space-y-2"></div>
           </div>
-          <div id="jeongeun-goals-list" class="space-y-2"></div>
-        </div>
 
-        <!-- 민영 목표 -->
-        <div class="rounded-[22px] bg-gradient-to-b from-[#ECFDF5]/60 to-white border border-[#A7F3D0] p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="minyoung-goals-header" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#10B981] text-white">
-              민영 목표
-            </span>
-            <span id="minyoung-goals-progress" class="text-xs font-extrabold text-[#10B981]">0% 달성</span>
+          <!-- 민영 목표 -->
+          <div id="minyoung-goals-card" class="rounded-[22px] bg-gradient-to-b from-[#ECFDF5]/60 to-white border border-[#A7F3D0] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="minyoung-goals-header" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#10B981] text-white">
+                민영 목표
+              </span>
+              <span id="minyoung-goals-progress" class="text-xs font-extrabold text-[#10B981]">0% 달성</span>
+            </div>
+            <div id="minyoung-goals-list" class="space-y-2"></div>
           </div>
-          <div id="minyoung-goals-list" class="space-y-2"></div>
         </div>
 
       </section>
@@ -433,7 +449,7 @@
       <!-- ==================== TAB 3: 타이머 ==================== -->
       <section id="tab-timer" class="tab-panel hidden space-y-5">
 
-        <!-- 날짜 이동 네비게이션 바 (날짜별 누적 시간 조회) -->
+        <!-- 날짜 이동 네비게이션 바 -->
         <div class="rounded-[22px] bg-white border border-slate-200/80 shadow-soft px-3.5 py-2.5 flex items-center justify-between gap-2">
           <button type="button" onclick="changeTimerDate(-1)"
             class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-600 transition shrink-0"
@@ -462,7 +478,7 @@
           </button>
         </div>
 
-        <!-- 1) STOPWATCH PANEL -->
+        <!-- 1. 스톱워치 & 내 누적 시간 -->
         <div class="rounded-[24px] bg-white border border-slate-200/80 shadow-soft p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -470,144 +486,137 @@
               <h2 id="sw-panel-title" class="text-sm font-extrabold text-slate-900">스톱워치</h2>
             </div>
             <div class="text-xs font-bold text-slate-500">
-              <span id="sw-cumulative-label">오늘 누적</span> <span id="sw-cumulative-display" class="text-[#0EA5E9] font-extrabold">0분</span>
+              <span id="sw-cumulative-label">오늘 누적</span>:
+              <span id="sw-cumulative-display" class="font-extrabold text-[#0EA5E9]">0분</span>
             </div>
           </div>
 
-          <!-- 오늘 날짜일 때만 스톱워치 측정 컨트롤 표시 -->
+          <!-- 실시간 측정 영역 (오늘 날짜에서만 노출) -->
           <div id="sw-live-controls" class="space-y-4">
-            <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-600">집중 카테고리 선택</span>
-                <button type="button" onclick="toggleAddCategoryInput()" class="text-[11px] font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-0.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div id="sw-category-chips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+                <button type="button" onclick="toggleAddCategoryInput()"
+                  class="text-[11px] font-extrabold text-slate-700 hover:underline flex items-center gap-0.5 shrink-0">
                   <i data-lucide="plus" class="w-3 h-3"></i>
                   <span>카테고리 추가</span>
                 </button>
               </div>
 
               <form id="add-category-form" onsubmit="handleAddCategory(event)" class="hidden flex items-center gap-1.5">
-                <input id="new-category-input" type="text" placeholder="새 카테고리 이름 (예: 전공 공부)"
-                  class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none" />
+                <input id="new-category-input" type="text" placeholder="새 카테고리 (예: 영어 회화)"
+                  class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white" />
                 <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold shrink-0">등록</button>
               </form>
-
-              <div id="sw-category-chips" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <div class="text-center py-1">
-              <div id="sw-display" class="text-[40px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none">
+            <div class="text-center py-2">
+              <div id="sw-display" class="text-[44px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none">
                 00:00:00
               </div>
+              <p class="text-[11px] text-slate-400 font-medium mt-2">측정 후 '누적 저장'을 누르면 오늘 시간에 합산됩니다</p>
             </div>
 
-            <div class="grid grid-cols-6 gap-2">
-              <button id="sw-toggle-btn" onclick="toggleStopwatch()"
+            <div class="grid grid-cols-7 gap-2">
+              <button type="button" id="sw-toggle-btn" onclick="toggleStopwatch()"
                 class="col-span-3 py-3 px-3 rounded-2xl bg-[#0EA5E9] hover:opacity-95 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
                 <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                 <span>스톱워치 시작</span>
               </button>
-              <button onclick="saveStopwatchSession()"
-                class="col-span-2 py-3 px-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] text-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition">
-                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-slate-500"></i>
+              <button type="button" onclick="saveStopwatchSession()"
+                class="col-span-3 py-3 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 <span>누적 저장</span>
               </button>
-              <button onclick="resetStopwatch()"
-                class="col-span-1 py-3 px-2 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 active:scale-[0.98] text-slate-500 font-bold text-xs flex items-center justify-center transition"
-                title="스톱워치 초기화" aria-label="스톱워치 초기화">
+              <button type="button" onclick="resetStopwatch()" title="스톱워치 초기화" aria-label="스톱워치 초기화"
+                class="col-span-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-600 font-bold text-xs flex items-center justify-center transition">
                 <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
+          <!-- 내 카테고리별 누적 시간 -->
           <div id="sw-breakdown-wrapper" class="pt-3 border-t border-slate-100 space-y-2">
-            <div class="text-[11px] font-bold text-slate-500">카테고리별 집중 시간</div>
-            <div id="my-category-breakdown" class="grid grid-cols-2 gap-1.5"></div>
+            <span class="block text-[11px] font-bold text-slate-500">카테고리별 집중 시간</span>
+            <div id="my-category-breakdown" class="grid grid-cols-2 gap-2"></div>
           </div>
         </div>
 
-        <!-- 2) POMODORO PANEL (오늘 날짜일 때만 표시) -->
-        <div id="pm-panel-card" class="rounded-[24px] bg-white border border-slate-200/80 shadow-soft p-5 space-y-3.5">
+        <!-- 2. 뽀모도로 타이머 (오늘 날짜에서만 노출) -->
+        <div id="pm-panel-card" class="rounded-[24px] bg-white border border-slate-200/80 shadow-card p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="text-base">🍅</span>
+              <span class="text-sm">🍅</span>
               <h2 class="text-sm font-extrabold text-slate-900">뽀모도로 타이머</h2>
             </div>
+            <span class="text-[11px] font-semibold text-slate-400">집중 & 휴식 루틴</span>
           </div>
 
-          <div id="pm-wheel-wrapper" class="grid grid-cols-2 gap-3">
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-2.5 text-center">
-              <div class="text-[11px] font-extrabold text-slate-700 mb-1.5">🔥 집중 시간</div>
-              <div class="relative h-[114px] overflow-hidden rounded-xl bg-white border border-slate-200/70">
-                <div class="pointer-events-none absolute inset-x-2 top-[38px] h-[38px] rounded-lg bg-[#EBF7FE]/70 border border-[#BAE3FC] flex items-center justify-end pr-3">
-                  <span class="text-[10px] font-extrabold text-[#0EA5E9]">분</span>
-                </div>
+          <!-- 휠 설정 화면 -->
+          <div id="pm-wheel-wrapper" class="grid grid-cols-2 gap-3 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3">
+            <div class="text-center space-y-1">
+              <span class="text-[11px] font-extrabold text-[#0EA5E9]">🔥 집중 시간 (분)</span>
+              <div class="relative h-[114px] overflow-hidden rounded-xl bg-white border border-slate-200/80">
+                <div class="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 h-[38px] rounded-lg bg-[#EBF7FE]/70 border border-[#BAE3FC]"></div>
                 <div id="pm-focus-wheel" onscroll="handleFocusWheelScroll()"
-                  class="wheel-picker relative z-10 w-full h-full overflow-y-auto no-scrollbar py-[38px]">
-                </div>
+                  class="wheel-picker relative z-10 h-full overflow-y-auto no-scrollbar py-[38px]"></div>
               </div>
             </div>
 
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-2.5 text-center">
-              <div class="text-[11px] font-extrabold text-slate-700 mb-1.5">☕ 휴식 시간</div>
-              <div class="relative h-[114px] overflow-hidden rounded-xl bg-white border border-slate-200/70">
-                <div class="pointer-events-none absolute inset-x-2 top-[38px] h-[38px] rounded-lg bg-[#ECFDF5]/70 border border-[#A7F3D0] flex items-center justify-end pr-3">
-                  <span class="text-[10px] font-extrabold text-[#10B981]">분</span>
-                </div>
+            <div class="text-center space-y-1">
+              <span class="text-[11px] font-extrabold text-[#10B981]">☕ 휴식 시간 (분)</span>
+              <div class="relative h-[114px] overflow-hidden rounded-xl bg-white border border-slate-200/80">
+                <div class="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 h-[38px] rounded-lg bg-[#ECFDF5]/70 border border-[#A7F3D0]"></div>
                 <div id="pm-break-wheel" onscroll="handleBreakWheelScroll()"
-                  class="wheel-picker relative z-10 w-full h-full overflow-y-auto no-scrollbar py-[38px]">
-                </div>
+                  class="wheel-picker relative z-10 h-full overflow-y-auto no-scrollbar py-[38px]"></div>
               </div>
             </div>
           </div>
 
-          <div id="pm-countdown-wrapper" class="hidden rounded-2xl bg-slate-50 border border-slate-200/70 py-5 px-4 text-center space-y-2">
+          <!-- 카운트다운 진행 화면 -->
+          <div id="pm-countdown-wrapper" class="hidden rounded-2xl bg-slate-50 border border-slate-200/70 p-4 text-center space-y-3">
             <div class="flex items-center justify-center gap-2">
-              <button type="button" onclick="switchPomodoroPhase('focus')" id="pm-phase-focus-pill"
+              <button type="button" id="pm-phase-focus-pill" onclick="switchPomodoroPhase('focus')"
                 class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#0EA5E9] text-white transition">
                 🔥 집중 (<span id="pm-focus-setting-lbl">30</span>분)
               </button>
-              <button type="button" onclick="switchPomodoroPhase('break')" id="pm-phase-break-pill"
+              <button type="button" id="pm-phase-break-pill" onclick="switchPomodoroPhase('break')"
                 class="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200 transition">
                 ☕ 휴식 (<span id="pm-break-setting-lbl">5</span>분)
               </button>
             </div>
-            <div id="pm-display" class="text-[44px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none pt-1">
+            <div id="pm-display" class="text-[42px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-none">
               30:00
             </div>
-            <p class="text-[11px] text-slate-400 font-medium">스톱워치와 별도로 동작하며 누적 시간에 합산되지 않습니다</p>
           </div>
 
-          <div class="grid grid-cols-5 gap-2">
-            <button id="pm-toggle-btn" onclick="togglePomodoro()"
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" id="pm-toggle-btn" onclick="togglePomodoro()"
               class="col-span-3 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
               <span>뽀모도로 시작</span>
             </button>
-            <button onclick="resetPomodoro()"
-              class="col-span-2 py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>초기화</span>
+            <button type="button" onclick="resetPomodoro()" title="뽀모도로 초기화" aria-label="뽀모도로 초기화"
+              class="col-span-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-600 font-bold text-xs flex items-center justify-center transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <!-- 3) PARTNER CUMULATIVE STUDY DETAIL -->
-        <div id="partner-timer-detail-card" class="rounded-[24px] bg-gradient-to-br from-[#ECFDF5]/70 to-white border border-[#A7F3D0] shadow-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div id="partner-timer-avatar" class="w-8 h-8 rounded-full bg-white border border-[#A7F3D0] flex items-center justify-center text-sm overflow-hidden">🐶</div>
-              <div>
-                <h3 id="partner-timer-title" class="text-xs font-extrabold text-slate-900">민영의 오늘 누적 학습 시간</h3>
+        <!-- 3. 상대방 누적 학습 시간 상세 카드 -->
+        <div id="partner-timer-detail-card" class="rounded-[24px] bg-gradient-to-br from-[#ECFDF5]/80 to-white border border-[#A7F3D0] shadow-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="partner-timer-avatar" class="w-8 h-8 rounded-full bg-white border border-[#A7F3D0] flex items-center justify-center p-1 overflow-hidden shrink-0"></div>
+              <div class="min-w-0">
+                <h3 id="partner-timer-title" class="text-xs font-extrabold text-slate-900 truncate">민영의 오늘 누적 학습 시간</h3>
                 <p id="partner-timer-status-sub" class="text-[10px] font-semibold text-slate-500">현재 상태: 🔥 집중</p>
               </div>
             </div>
-            <div id="partner-timer-total" class="text-base font-extrabold text-[#10B981] tabular-nums">0분</div>
+            <span id="partner-timer-total" class="text-base font-extrabold text-[#10B981] tabular-nums shrink-0">0분</span>
           </div>
 
-          <div class="pt-2 border-t border-slate-200/60 space-y-1.5">
-            <div class="text-[10px] font-bold text-slate-400">카테고리별 집중 시간</div>
-            <div id="partner-category-breakdown" class="grid grid-cols-2 gap-1.5"></div>
-          </div>
+          <div id="partner-category-breakdown" class="grid grid-cols-2 gap-2"></div>
         </div>
 
       </section>
@@ -719,7 +728,6 @@
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold text-slate-700">✅ 체크리스트</span>
-              <span id="cal-goals-summary-count" class="text-[10px] font-semibold text-slate-400"></span>
             </div>
             <div id="selected-date-goals-list" class="space-y-1.5"></div>
           </div>
@@ -762,12 +770,12 @@
           </div>
 
           <div>
-            <label for="profile-bio-input" class="block text-xs font-bold text-slate-700 mb-1.5">한줄 소개</label>
-            <input id="profile-bio-input" type="text" placeholder="한줄 소개를 적어보세요"
+            <label for="profile-bio-input" class="block text-xs font-bold text-slate-700 mb-1.5">한 줄 소개</label>
+            <input id="profile-bio-input" type="text" placeholder="한 줄 소개를 입력하세요"
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
           </div>
 
-          <button id="profile-save-btn" onclick="saveProfileSettings()"
+          <button type="button" id="profile-save-btn" onclick="saveProfileSettings()"
             class="w-full py-3.5 rounded-2xl bg-[#0EA5E9] hover:opacity-95 active:scale-[0.98] text-white text-xs font-extrabold shadow-sm transition">
             프로필 저장하기
           </button>
@@ -777,10 +785,69 @@
 
     </main>
 
-    <!-- Quick Date Picker Modal (for 목표 & 타이머 상단 날짜 선택) -->
+    <!-- Image Lightbox Modal (for 수다 떨기 사진 크게 보기) -->
+    <div id="chat-photo-modal" onclick="if(event.target===this) closeChatPhotoModal()"
+      class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="relative max-w-full max-h-full flex flex-col items-center animate-pop">
+        <img id="chat-photo-modal-img" src="" alt="첨부 사진 확대" class="max-w-full max-h-[75dvh] rounded-2xl shadow-2xl object-contain bg-white" />
+        <button type="button" onclick="closeChatPhotoModal()"
+          class="mt-3 px-4 py-2 rounded-full bg-white/90 text-slate-900 text-xs font-extrabold shadow-md">
+          닫기
+        </button>
+      </div>
+    </div>
+
+    <!-- Photo Crop & Zoom Editor Modal (for 수다 떨기 사진 편집) -->
+    <div id="photo-crop-modal" class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] rounded-[26px] bg-white border border-slate-200 shadow-2xl p-4 space-y-3 animate-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-slate-900">✂️ 사진 확대 · 자르기</h3>
+          <span class="text-[10px] font-semibold text-slate-400">드래그로 위치 이동</span>
+        </div>
+
+        <div class="relative w-full aspect-square bg-slate-950 rounded-2xl overflow-hidden flex items-center justify-center touch-none select-none">
+          <canvas id="photo-crop-canvas" width="300" height="300" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        </div>
+
+        <div class="flex items-center justify-center gap-1.5">
+          <button type="button" onclick="setCropAspect('free')" data-crop-aspect="free"
+            class="crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-900 text-white transition">원본비율</button>
+          <button type="button" onclick="setCropAspect('1:1')" data-crop-aspect="1:1"
+            class="crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition">1:1</button>
+          <button type="button" onclick="setCropAspect('4:3')" data-crop-aspect="4:3"
+            class="crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition">4:3</button>
+          <button type="button" onclick="setCropAspect('3:4')" data-crop-aspect="3:4"
+            class="crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition">3:4</button>
+        </div>
+
+        <div class="flex items-center gap-2.5 px-1">
+          <i data-lucide="zoom-out" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          <input id="photo-crop-zoom" type="range" min="1" max="3" step="0.02" value="1"
+            oninput="handleCropZoomChange(this.value)"
+            class="flex-1 accent-slate-900 h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+          <i data-lucide="zoom-in" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closePhotoCropModal()"
+            class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
+            취소
+          </button>
+          <button type="button" onclick="applyPhotoCrop()"
+            class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">
+            적용하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Date Picker Modal (for 목표 & 타이머 상단 날짜 선택 및 할 일 날짜 이동) -->
     <div id="quick-date-modal" onclick="if(event.target===this) closeQuickDatePicker()"
       class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-5">
       <div class="w-full max-w-[330px] rounded-[26px] bg-white border border-slate-200/90 shadow-2xl p-4 space-y-3 animate-pop">
+        <div id="quick-picker-subtitle" class="hidden text-center text-[11px] font-extrabold text-slate-500">
+          이 할 일을 이동할 날짜 선택
+        </div>
         <div class="flex items-center justify-between px-1">
           <button type="button" onclick="changeQuickPickerMonth(-1)"
             class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition" aria-label="이전 달">
@@ -953,6 +1020,12 @@
     let selectedGoalDate = TODAY_STR;
     let selectedTimerDate = TODAY_STR;
     let isGoalPrivateDraft = false;
+    let editingGoalId = null;
+    let editingGoalText = "";
+    let editingGoalCategory = "";
+    let openGoalMenuId = null;
+    let movingGoalId = null;
+    let draftChatPhotoUrl = "";
     let quickPickerTarget = "goals";
     let quickPickerYear = new Date().getFullYear();
     let quickPickerMonth = new Date().getMonth();
@@ -1154,10 +1227,11 @@
     };
 
     function normalizeGoalDates(goalsList) {
-      return (goalsList || []).map((g) => ({
+      return (goalsList || []).map((g, idx) => ({
         ...g,
         date: g.date || TODAY_STR,
-        isPrivate: Boolean(g.isPrivate)
+        isPrivate: Boolean(g.isPrivate),
+        order: typeof g.order === "number" ? g.order : idx
       }));
     }
 
@@ -1355,15 +1429,62 @@
     }
 
     function formatKoreanDateWithDow(dateStr) {
-      const [yy, mm, dd] = dateStr.split("-");
-      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
-      const dow = dayNames[new Date(dateStr + "T00:00:00").getDay()];
-      return `${yy}년 ${Number(mm)}월 ${Number(dd)}일 (${dow})`;
+      const [y, m, d] = dateStr.split("-");
+      const dateObj = new Date(dateStr + "T00:00:00");
+      const dayNamesKor = ["일", "월", "화", "수", "목", "금", "토"];
+      return `${y}년 ${Number(m)}월 ${Number(d)}일 (${dayNamesKor[dateObj.getDay()]})`;
     }
 
-    window.openQuickDatePicker = function(target) {
+    function calculateTogetherStreak(jAttList, mAttList) {
+      const jSet = new Set(jAttList || []);
+      const mSet = new Set(mAttList || []);
+      let streak = 0;
+      let cursor = TODAY_STR;
+      if (!(jSet.has(cursor) && mSet.has(cursor))) {
+        cursor = addDaysToDateStr(cursor, -1);
+      }
+      while (jSet.has(cursor) && mSet.has(cursor)) {
+        streak += 1;
+        cursor = addDaysToDateStr(cursor, -1);
+      }
+      return streak;
+    }
+
+    function renderRedCircularStampSVG(isStamped) {
+      if (!isStamped) {
+        return `
+          <svg viewBox="0 0 88 88" class="w-[62px] h-[62px] opacity-35 select-none" aria-label="미출석 도장">
+            <circle cx="44" cy="44" r="39" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4 3" />
+            <circle cx="44" cy="44" r="32" fill="none" stroke="#E11D48" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="44" y="48" text-anchor="middle" fill="#E11D48" font-size="13" font-weight="800" letter-spacing="1">출석</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 88 88" class="w-[62px] h-[62px] animate-stamp select-none drop-shadow-2xs" aria-label="출석 완료 빨간 도장">
+          <circle cx="44" cy="44" r="39" fill="rgba(225, 29, 72, 0.06)" stroke="#E11D48" stroke-width="2.8" />
+          <circle cx="44" cy="44" r="33.5" fill="none" stroke="#E11D48" stroke-width="1.2" />
+          <text x="44" y="41" text-anchor="middle" fill="#E11D48" font-size="15.5" font-weight="900" letter-spacing="1.5">출석</text>
+          <text x="44" y="58" text-anchor="middle" fill="#E11D48" font-size="15.5" font-weight="900" letter-spacing="1.5">완료</text>
+        </svg>
+      `;
+    }
+
+    window.openQuickDatePicker = function(target, goalId = null) {
       quickPickerTarget = target;
-      const baseDateStr = target === "goals" ? selectedGoalDate : selectedTimerDate;
+      movingGoalId = goalId;
+      const subEl = document.getElementById("quick-picker-subtitle");
+      if (target === "moveGoal") {
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.classList.add("hidden");
+      }
+      const baseDateStr =
+        target === "timer"
+          ? selectedTimerDate
+          : target === "moveGoal"
+          ? (appState.goals.find((g) => g.id === goalId)?.date || selectedGoalDate)
+          : selectedGoalDate;
       const [yy, mm] = baseDateStr.split("-");
       quickPickerYear = Number(yy);
       quickPickerMonth = Number(mm) - 1;
@@ -1372,6 +1493,7 @@
     };
 
     window.closeQuickDatePicker = function() {
+      movingGoalId = null;
       document.getElementById("quick-date-modal").classList.add("hidden");
     };
 
@@ -1388,6 +1510,18 @@
     };
 
     window.selectQuickPickerDate = function(dateStr) {
+      if (quickPickerTarget === "moveGoal" && movingGoalId) {
+        const goal = appState.goals.find((g) => g.id === movingGoalId);
+        if (goal && goal.owner === myUser) {
+          goal.date = dateStr;
+          persistState();
+          renderAll();
+          const [, mm, dd] = dateStr.split("-");
+          showToast(`${Number(mm)}월 ${Number(dd)}일로 이동되었습니다!`);
+        }
+        closeQuickDatePicker();
+        return;
+      }
       if (quickPickerTarget === "goals") {
         selectedGoalDate = dateStr;
         closeQuickDatePicker();
@@ -1407,7 +1541,12 @@
       document.getElementById("quick-picker-month-title").textContent = `${quickPickerYear}년 ${quickPickerMonth + 1}월`;
       const firstDay = new Date(quickPickerYear, quickPickerMonth, 1).getDay();
       const daysInMonth = new Date(quickPickerYear, quickPickerMonth + 1, 0).getDate();
-      const activeDateStr = quickPickerTarget === "goals" ? selectedGoalDate : selectedTimerDate;
+      const activeDateStr =
+        quickPickerTarget === "timer"
+          ? selectedTimerDate
+          : quickPickerTarget === "moveGoal"
+          ? (appState.goals.find((g) => g.id === movingGoalId)?.date || selectedGoalDate)
+          : selectedGoalDate;
       const isJ = myUser === "jeongeun";
       const grid = document.getElementById("quick-picker-grid");
       grid.innerHTML = "";
@@ -1493,6 +1632,11 @@
       if (dd && !dd.classList.contains("hidden") && !dd.contains(e.target) && !btn.contains(e.target)) {
         dd.classList.add("hidden");
       }
+      if (openGoalMenuId && !e.target.closest("[data-goal-menu-wrap]")) {
+        openGoalMenuId = null;
+        renderGoals();
+        lucide.createIcons();
+      }
     });
 
     window.switchTab = function(tabName) {
@@ -1520,78 +1664,301 @@
         appState.attendance[myUser] = list.filter((d) => d !== TODAY_STR);
         persistState();
         renderAll();
-        showToast("오늘 출석 체크가 취소되었습니다.");
-        return;
+        showToast("오늘 출석이 취소되었습니다.");
+      } else {
+        appState.attendance[myUser] = [...list, TODAY_STR];
+        persistState();
+        renderAll();
+        showToast("오늘 출석 도장을 찍었습니다! 🎉");
       }
-      appState.attendance[myUser] = [...list, TODAY_STR];
-      persistState();
-      renderAll();
-      showToast("출석 도장 쾅! 오늘도 파이팅!");
     };
 
-    function calculateTogetherStreak(jDates, mDates) {
-      const jSet = new Set(jDates || []);
-      const mSet = new Set(mDates || []);
-      let streak = 0;
-      let cursor = new Date(TODAY_STR + "T00:00:00");
+    window.handleChatPhotoSelect = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const rawImg = new Image();
+        rawImg.onload = function() {
+          // 모바일 사진 EXIF 회전 방향을 정규화하기 위해 캔버스에 한 번 그려서 고정된 비트맵으로 변환
+          const maxInit = 1400;
+          let normW = rawImg.naturalWidth || rawImg.width;
+          let normH = rawImg.naturalHeight || rawImg.height;
+          if (normW > maxInit || normH > maxInit) {
+            if (normW >= normH) {
+              normH = Math.round((normH * maxInit) / normW);
+              normW = maxInit;
+            } else {
+              normW = Math.round((normW * maxInit) / normH);
+              normH = maxInit;
+            }
+          }
+          const normCanvas = document.createElement("canvas");
+          normCanvas.width = Math.max(1, normW);
+          normCanvas.height = Math.max(1, normH);
+          const normCtx = normCanvas.getContext("2d");
+          normCtx.drawImage(rawImg, 0, 0, normCanvas.width, normCanvas.height);
 
-      if (!(jSet.has(TODAY_STR) && mSet.has(TODAY_STR))) {
-        cursor.setDate(cursor.getDate() - 1);
+          const normalizedImg = new Image();
+          normalizedImg.onload = function() {
+            openPhotoCropModal(normalizedImg);
+          };
+          normalizedImg.src = normCanvas.toDataURL("image/jpeg", 0.92);
+        };
+        rawImg.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // 사진 확대 · 자르기(크롭) 편집기 상태 및 제어
+    let cropEditorState = {
+      img: null,
+      aspect: "free",
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function getCropBoxMetrics(canvasSize = 300) {
+      const img = cropEditorState.img;
+      let ratio = 1;
+      if (cropEditorState.aspect === "1:1") {
+        ratio = 1;
+      } else if (cropEditorState.aspect === "4:3") {
+        ratio = 4 / 3;
+      } else if (cropEditorState.aspect === "3:4") {
+        ratio = 3 / 4;
+      } else if (img) {
+        ratio = img.width / img.height;
       }
 
-      while (true) {
-        const y = cursor.getFullYear();
-        const m = String(cursor.getMonth() + 1).padStart(2, "0");
-        const d = String(cursor.getDate()).padStart(2, "0");
-        const key = `${y}-${m}-${d}`;
-        if (jSet.has(key) && mSet.has(key)) {
-          streak += 1;
-          cursor.setDate(cursor.getDate() - 1);
+      const maxBox = canvasSize - 28;
+      let boxW, boxH;
+      if (ratio >= 1) {
+        boxW = maxBox;
+        boxH = Math.max(80, Math.round(maxBox / ratio));
+      } else {
+        boxH = maxBox;
+        boxW = Math.max(80, Math.round(maxBox * ratio));
+      }
+      const boxX = (canvasSize - boxW) / 2;
+      const boxY = (canvasSize - boxH) / 2;
+      return { boxX, boxY, boxW, boxH };
+    }
+
+    function clampCropOffsets() {
+      const img = cropEditorState.img;
+      if (!img) return;
+      const { boxW, boxH } = getCropBoxMetrics(300);
+      const baseScale = Math.max(boxW / img.width, boxH / img.height);
+      const scale = baseScale * cropEditorState.zoom;
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const maxOffX = Math.max(0, (drawW - boxW) / 2);
+      const maxOffY = Math.max(0, (drawH - boxH) / 2);
+      cropEditorState.offsetX = Math.max(-maxOffX, Math.min(maxOffX, cropEditorState.offsetX));
+      cropEditorState.offsetY = Math.max(-maxOffY, Math.min(maxOffY, cropEditorState.offsetY));
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById("photo-crop-canvas");
+      const img = cropEditorState.img;
+      if (!canvas || !img) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      clampCropOffsets();
+
+      const { boxX, boxY, boxW, boxH } = getCropBoxMetrics(size);
+      const baseScale = Math.max(boxW / img.width, boxH / img.height);
+      const scale = baseScale * cropEditorState.zoom;
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const drawX = size / 2 - drawW / 2 + cropEditorState.offsetX;
+      const drawY = size / 2 - drawH / 2 + cropEditorState.offsetY;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+      // 크롭 영역 바깥 어둡게 마스킹
+      ctx.fillStyle = "rgba(15, 23, 42, 0.58)";
+      ctx.fillRect(0, 0, size, boxY);
+      ctx.fillRect(0, boxY + boxH, size, size - (boxY + boxH));
+      ctx.fillRect(0, boxY, boxX, boxH);
+      ctx.fillRect(boxX + boxW, boxY, size - (boxX + boxW), boxH);
+
+      // 크롭 테두리 및 3분할 가이드라인
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(boxX + boxW / 3, boxY);
+      ctx.lineTo(boxX + boxW / 3, boxY + boxH);
+      ctx.moveTo(boxX + (boxW * 2) / 3, boxY);
+      ctx.lineTo(boxX + (boxW * 2) / 3, boxY + boxH);
+      ctx.moveTo(boxX, boxY + boxH / 3);
+      ctx.lineTo(boxX + boxW, boxY + boxH / 3);
+      ctx.moveTo(boxX, boxY + (boxH * 2) / 3);
+      ctx.lineTo(boxX + boxW, boxY + (boxH * 2) / 3);
+      ctx.stroke();
+    }
+
+    function openPhotoCropModal(img) {
+      cropEditorState = {
+        img,
+        aspect: "free",
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+      const slider = document.getElementById("photo-crop-zoom");
+      if (slider) slider.value = "1";
+      document.querySelectorAll(".crop-aspect-btn").forEach((btn) => {
+        btn.className =
+          btn.dataset.cropAspect === "free"
+            ? "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-900 text-white transition"
+            : "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition";
+      });
+      document.getElementById("photo-crop-modal").classList.remove("hidden");
+      drawCropCanvas();
+      lucide.createIcons();
+    }
+
+    window.closePhotoCropModal = function() {
+      document.getElementById("photo-crop-modal").classList.add("hidden");
+      const input = document.getElementById("home-chat-photo-input");
+      if (input && !draftChatPhotoUrl) input.value = "";
+    };
+
+    window.setCropAspect = function(aspect) {
+      cropEditorState.aspect = aspect;
+      document.querySelectorAll(".crop-aspect-btn").forEach((btn) => {
+        btn.className =
+          btn.dataset.cropAspect === aspect
+            ? "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-900 text-white transition"
+            : "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition";
+      });
+      drawCropCanvas();
+    };
+
+    window.handleCropZoomChange = function(val) {
+      cropEditorState.zoom = Math.max(1, Math.min(3, Number(val) || 1));
+      drawCropCanvas();
+    };
+
+    window.applyPhotoCrop = function() {
+      const img = cropEditorState.img;
+      if (!img) return;
+      const size = 300;
+      const { boxX, boxY, boxW, boxH } = getCropBoxMetrics(size);
+      const baseScale = Math.max(boxW / img.width, boxH / img.height);
+      const scale = baseScale * cropEditorState.zoom;
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const drawX = size / 2 - drawW / 2 + cropEditorState.offsetX;
+      const drawY = size / 2 - drawH / 2 + cropEditorState.offsetY;
+
+      const srcX = Math.max(0, Math.min(img.width - 1, (boxX - drawX) / scale));
+      const srcY = Math.max(0, Math.min(img.height - 1, (boxY - drawY) / scale));
+      const srcW = Math.max(1, Math.min(img.width - srcX, boxW / scale));
+      const srcH = Math.max(1, Math.min(img.height - srcY, boxH / scale));
+
+      const maxOut = 720;
+      let outW = Math.round(srcW);
+      let outH = Math.round(srcH);
+      if (outW > maxOut || outH > maxOut) {
+        if (outW >= outH) {
+          outH = Math.round((outH * maxOut) / outW);
+          outW = maxOut;
         } else {
-          break;
+          outW = Math.round((outW * maxOut) / outH);
+          outH = maxOut;
         }
       }
-      return streak;
-    }
 
-    function renderRedCircularStampSVG(isStamped) {
-      if (isStamped) {
-        return `
-          <div class="w-16 h-16 flex items-center justify-center animate-stamp select-none" aria-label="출석 완료 도장">
-            <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="40" cy="40" r="34" stroke="#E11D48" stroke-width="3.2" stroke-opacity="0.92" />
-              <circle cx="40" cy="40" r="28" stroke="#E11D48" stroke-width="1.5" stroke-opacity="0.78" />
-              <text x="40" y="47" text-anchor="middle" fill="#E11D48" font-size="19" font-weight="900" letter-spacing="1.5" font-family="Pretendard, sans-serif">출석</text>
-            </svg>
-          </div>
-        `;
-      }
-      return `
-        <div class="w-16 h-16 flex items-center justify-center select-none opacity-35" aria-label="출석 전 도장 자리">
-          <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="40" cy="40" r="34" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4 3" />
-            <circle cx="40" cy="40" r="28" stroke="#E11D48" stroke-width="1.2" stroke-dasharray="3 3" />
-            <text x="40" y="47" text-anchor="middle" fill="#E11D48" font-size="18" font-weight="800" letter-spacing="1.5" font-family="Pretendard, sans-serif">출석</text>
-          </svg>
-        </div>
-      `;
-    }
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = Math.max(1, outW);
+      outCanvas.height = Math.max(1, outH);
+      const outCtx = outCanvas.getContext("2d");
+      outCtx.fillStyle = "#FFFFFF";
+      outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      outCtx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, outCanvas.width, outCanvas.height);
+
+      draftChatPhotoUrl = outCanvas.toDataURL("image/jpeg", 0.85);
+      document.getElementById("chat-draft-photo-img").src = draftChatPhotoUrl;
+      document.getElementById("chat-draft-photo-preview").classList.remove("hidden");
+      document.getElementById("photo-crop-modal").classList.add("hidden");
+      lucide.createIcons();
+    };
+
+    (function bindCropCanvasDrag() {
+      const getCanvas = () => document.getElementById("photo-crop-canvas");
+      window.addEventListener("pointerdown", (e) => {
+        const c = getCanvas();
+        if (!c || e.target !== c) return;
+        cropEditorState.dragging = true;
+        cropEditorState.lastX = e.clientX;
+        cropEditorState.lastY = e.clientY;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!cropEditorState.dragging) return;
+        const c = getCanvas();
+        const ratio = c ? 300 / Math.max(1, c.getBoundingClientRect().width) : 1;
+        cropEditorState.offsetX += (e.clientX - cropEditorState.lastX) * ratio;
+        cropEditorState.offsetY += (e.clientY - cropEditorState.lastY) * ratio;
+        cropEditorState.lastX = e.clientX;
+        cropEditorState.lastY = e.clientY;
+        drawCropCanvas();
+      });
+      window.addEventListener("pointerup", () => {
+        cropEditorState.dragging = false;
+      });
+      window.addEventListener("pointercancel", () => {
+        cropEditorState.dragging = false;
+      });
+    })();
+
+    window.clearChatDraftPhoto = function() {
+      draftChatPhotoUrl = "";
+      const input = document.getElementById("home-chat-photo-input");
+      if (input) input.value = "";
+      document.getElementById("chat-draft-photo-preview").classList.add("hidden");
+    };
+
+    window.openChatPhotoModal = function(src) {
+      if (!src) return;
+      document.getElementById("chat-photo-modal-img").src = src;
+      document.getElementById("chat-photo-modal").classList.remove("hidden");
+    };
+
+    window.closeChatPhotoModal = function() {
+      document.getElementById("chat-photo-modal").classList.add("hidden");
+    };
 
     window.handlePostComment = function(e) {
       e.preventDefault();
       if (!myUser) return;
       const input = document.getElementById("home-chat-input");
       const text = input.value.trim();
-      if (!text) return;
+      if (!text && !draftChatPhotoUrl) return;
 
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
       appState.comments = [
         ...(appState.comments || []),
-        { id: "c_" + Date.now(), author: myUser, text, time: timeStr }
+        { id: "c_" + Date.now(), author: myUser, text, photoUrl: draftChatPhotoUrl || "", date: TODAY_STR, time: timeStr }
       ];
       input.value = "";
+      clearChatDraftPhoto();
       persistState();
       renderAll();
       const listEl = document.getElementById("home-chat-list");
@@ -1604,13 +1971,20 @@
       renderAll();
     };
 
+    function formatCommentTimestamp(comment) {
+      if (comment.date && comment.date !== TODAY_STR) {
+        const [, mm, dd] = comment.date.split("-");
+        return `${Number(mm)}.${Number(dd)} ${comment.time}`;
+      }
+      return comment.time;
+    }
+
     function renderComments() {
       const comments = appState.comments || [];
-      document.getElementById("chat-count-label").textContent = `댓글 ${comments.length}개`;
       const listEl = document.getElementById("home-chat-list");
 
       if (comments.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">첫 댓글을 남겨보세요!</div>`;
+        listEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">첫 메시지나 사진을 보내보세요!</div>`;
         return;
       }
 
@@ -1619,27 +1993,62 @@
           const isAuthorJ = c.author === "jeongeun";
           const prof = appState.profiles[c.author];
           const isMine = c.author === myUser;
-          return `
-            <div class="bg-white rounded-2xl px-3.5 py-2.5 border border-slate-200/70 shadow-2xs flex items-start justify-between gap-2">
-              <div class="flex items-start gap-2 min-w-0">
-                <div class="w-6 h-6 rounded-full bg-slate-50 border ${isAuthorJ ? "border-[#BAE3FC]" : "border-[#A7F3D0]"} flex items-center justify-center p-0.5 shrink-0 mt-0.5 overflow-hidden">
-                  ${renderAvatarNode(prof)}
+          const displayTime = formatCommentTimestamp(c);
+
+          if (isMine) {
+            return `
+              <div class="flex items-end justify-end gap-1.5">
+                <div class="flex flex-col items-end gap-0.5 shrink-0">
+                  <button onclick="deleteComment('${c.id}')" class="text-slate-300 hover:text-rose-400 leading-none p-0.5" aria-label="메시지 삭제" title="삭제">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                  <span class="text-[9px] text-slate-400 leading-none">${displayTime}</span>
                 </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] font-extrabold ${isAuthorJ ? "text-[#0EA5E9]" : "text-[#10B981]"}">${prof.name}</span>
-                    <span class="text-[10px] text-slate-400">${c.time}</span>
-                  </div>
-                  <p class="text-xs text-slate-700 font-medium break-words mt-0.5 leading-snug">${c.text}</p>
+                <div class="max-w-[75%] flex flex-col items-end gap-1">
+                  ${
+                    c.photoUrl
+                      ? `<img src="${c.photoUrl}" onclick="openChatPhotoModal('${c.photoUrl}')" alt="첨부 사진"
+                          class="max-h-44 w-auto rounded-2xl rounded-br-sm border border-slate-200/80 object-cover cursor-pointer hover:opacity-95 shadow-2xs transition" />`
+                      : ""
+                  }
+                  ${
+                    c.text
+                      ? `<div class="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-br-sm px-3.5 py-2 shadow-2xs">
+                          <p class="text-xs font-medium break-words leading-snug">${c.text}</p>
+                        </div>`
+                      : ""
+                  }
                 </div>
               </div>
-              ${
-                isMine
-                  ? `<button onclick="deleteComment('${c.id}')" class="text-slate-300 hover:text-rose-400 p-0.5 shrink-0" aria-label="댓글 삭제">
-                      <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                    </button>`
-                  : ""
-              }
+            `;
+          }
+
+          return `
+            <div class="flex items-start gap-2">
+              <div class="w-7 h-7 rounded-full bg-white border ${isAuthorJ ? "border-[#BAE3FC]" : "border-[#A7F3D0]"} flex items-center justify-center p-0.5 shrink-0 mt-0.5 overflow-hidden shadow-2xs">
+                ${renderAvatarNode(prof)}
+              </div>
+              <div class="max-w-[75%] min-w-0">
+                <span class="block text-[10px] font-extrabold ${isAuthorJ ? "text-[#0EA5E9]" : "text-[#10B981]"} mb-1 ml-0.5">${prof.name}</span>
+                <div class="flex items-end gap-1.5">
+                  <div class="flex flex-col items-start gap-1">
+                    ${
+                      c.photoUrl
+                        ? `<img src="${c.photoUrl}" onclick="openChatPhotoModal('${c.photoUrl}')" alt="첨부 사진"
+                            class="max-h-44 w-auto rounded-2xl rounded-tl-sm border border-slate-200/80 object-cover cursor-pointer hover:opacity-95 shadow-2xs transition" />`
+                        : ""
+                    }
+                    ${
+                      c.text
+                        ? `<div class="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2 shadow-2xs">
+                            <p class="text-xs font-medium break-words leading-snug">${c.text}</p>
+                          </div>`
+                        : ""
+                    }
+                  </div>
+                  <span class="text-[9px] text-slate-400 leading-none shrink-0">${displayTime}</span>
+                </div>
+              </div>
             </div>
           `;
         })
@@ -1723,6 +2132,7 @@
 
       const myCats = appState.goalCategories[myUser] || ["취업 준비", "자격증", "독서"];
       const catToUse = myCats.includes(selectedGoalCategory) ? selectedGoalCategory : (myCats[0] || "기타");
+      const maxOrder = appState.goals.reduce((m, g) => Math.max(m, typeof g.order === "number" ? g.order : 0), 0);
 
       appState.goals = [
         ...appState.goals,
@@ -1733,13 +2143,64 @@
           category: catToUse,
           text,
           done: false,
-          isPrivate: isGoalPrivateDraft
+          isPrivate: isGoalPrivateDraft,
+          order: maxOrder + 1
         }
       ];
       input.value = "";
       persistState();
       renderAll();
       showToast(isGoalPrivateDraft ? "🔒 나만 보는 할 일이 추가되었습니다!" : "할 일이 추가되었습니다!");
+    };
+
+    window.startEditGoal = function(goalId) {
+      const goal = appState.goals.find((g) => g.id === goalId);
+      if (!goal || goal.owner !== myUser) return;
+      openGoalMenuId = null;
+      editingGoalId = goal.id;
+      editingGoalText = goal.text;
+      editingGoalCategory = goal.category || "기타";
+      renderGoals();
+      lucide.createIcons();
+      const inp = document.getElementById(`edit-goal-input-${goal.id}`);
+      if (inp) inp.focus();
+    };
+
+    window.toggleGoalMenu = function(goalId, e) {
+      if (e) e.stopPropagation();
+      openGoalMenuId = openGoalMenuId === goalId ? null : goalId;
+      renderGoals();
+      lucide.createIcons();
+    };
+
+    window.saveEditGoal = function(goalId) {
+      const goal = appState.goals.find((g) => g.id === goalId);
+      if (!goal || goal.owner !== myUser) return;
+      const inp = document.getElementById(`edit-goal-input-${goalId}`);
+      const sel = document.getElementById(`edit-goal-cat-${goalId}`);
+      const nextText = inp ? inp.value.trim() : editingGoalText.trim();
+      if (!nextText) {
+        showToast("할 일 내용을 입력해주세요!");
+        return;
+      }
+      goal.text = nextText;
+      if (sel && sel.value) {
+        goal.category = sel.value;
+      }
+      editingGoalId = null;
+      editingGoalText = "";
+      editingGoalCategory = "";
+      persistState();
+      renderAll();
+      showToast("할 일이 수정되었습니다!");
+    };
+
+    window.cancelEditGoal = function() {
+      editingGoalId = null;
+      editingGoalText = "";
+      editingGoalCategory = "";
+      renderGoals();
+      lucide.createIcons();
     };
 
     window.toggleGoalDone = function(goalId) {
@@ -1757,15 +2218,240 @@
     window.deleteGoal = function(goalId) {
       const goal = appState.goals.find((g) => g.id === goalId);
       if (!goal || goal.owner !== myUser) return;
+      openGoalMenuId = null;
       appState.goals = appState.goals.filter((g) => g.id !== goalId);
+      if (editingGoalId === goalId) {
+        editingGoalId = null;
+      }
       persistState();
       renderAll();
     };
+
+    // 길게 눌러 드래그 순서 변경 (터치 & 마우스 모두 지원)
+    let goalDragState = null;
+
+    function initGoalLongPressDrag(containerEl) {
+      if (!containerEl) return;
+      containerEl.querySelectorAll("[data-draggable-goal='true']").forEach((itemEl) => {
+        const startHold = (clientX, clientY, targetEl) => {
+          if (targetEl.closest("button, input, select")) return;
+          const goalId = itemEl.dataset.goalId;
+          const category = itemEl.dataset.goalCategory;
+          const timer = setTimeout(() => {
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (e) {}
+            }
+            goalDragState = {
+              goalId,
+              category,
+              el: itemEl,
+              startY: clientY
+            };
+            itemEl.classList.add("ring-2", "ring-slate-400", "scale-[1.02]", "shadow-md", "z-20", "relative");
+          }, 320);
+
+          const clearHold = () => {
+            clearTimeout(timer);
+            window.removeEventListener("pointermove", onMoveCheck);
+            window.removeEventListener("pointerup", clearHold);
+            window.removeEventListener("pointercancel", clearHold);
+          };
+
+          const onMoveCheck = (ev) => {
+            if (!goalDragState && (Math.abs(ev.clientX - clientX) > 8 || Math.abs(ev.clientY - clientY) > 8)) {
+              clearHold();
+            }
+          };
+
+          window.addEventListener("pointermove", onMoveCheck);
+          window.addEventListener("pointerup", clearHold);
+          window.addEventListener("pointercancel", clearHold);
+        };
+
+        itemEl.addEventListener("pointerdown", (e) => {
+          startHold(e.clientX, e.clientY, e.target);
+        });
+      });
+    }
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!goalDragState) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        if (touch) handleActiveGoalDragMove(touch.clientY);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("pointermove", (e) => {
+      if (!goalDragState) return;
+      handleActiveGoalDragMove(e.clientY);
+    });
+
+    function handleActiveGoalDragMove(clientY) {
+      if (!goalDragState) return;
+      const { el, category } = goalDragState;
+      const parent = el.parentElement;
+      if (!parent) return;
+      const siblings = Array.from(parent.querySelectorAll(`[data-draggable-goal='true'][data-goal-category="${CSS.escape(category)}"]`));
+      for (const sib of siblings) {
+        if (sib === el) continue;
+        const rect = sib.getBoundingClientRect();
+        const midY = rect.top + rect.height / 2;
+        if (clientY < midY && el.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_PRECEDING) {
+          parent.insertBefore(el, sib);
+          break;
+        } else if (clientY > midY && el.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          parent.insertBefore(el, sib.nextSibling);
+          break;
+        }
+      }
+    }
+
+    function finishActiveGoalDrag() {
+      if (!goalDragState) return;
+      const { el, category } = goalDragState;
+      el.classList.remove("ring-2", "ring-slate-400", "scale-[1.02]", "shadow-md", "z-20", "relative");
+      const parent = el.parentElement;
+      goalDragState = null;
+      if (!parent) return;
+
+      const orderedIds = Array.from(
+        parent.querySelectorAll(`[data-draggable-goal='true'][data-goal-category="${CSS.escape(category)}"]`)
+      ).map((node) => node.dataset.goalId);
+
+      if (orderedIds.length > 0) {
+        orderedIds.forEach((id, idx) => {
+          const g = appState.goals.find((item) => item.id === id);
+          if (g) g.order = idx;
+        });
+        persistState();
+        renderGoals();
+        lucide.createIcons();
+      }
+    }
+
+    window.addEventListener("pointerup", finishActiveGoalDrag);
+    window.addEventListener("pointercancel", finishActiveGoalDrag);
+    window.addEventListener("touchend", finishActiveGoalDrag);
+
+    // 카테고리 그룹 꾹 눌러 드래그 순서 변경
+    let catDragState = null;
+
+    function initCategoryLongPressDrag(containerEl) {
+      if (!containerEl) return;
+      containerEl.querySelectorAll("[data-draggable-cat-group='true']").forEach((groupEl) => {
+        const headerEl = groupEl.querySelector("[data-cat-drag-handle='true']");
+        if (!headerEl) return;
+
+        headerEl.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          const catName = groupEl.dataset.catGroupName;
+          const startX = e.clientX;
+          const startY = e.clientY;
+
+          const timer = setTimeout(() => {
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) {}
+            }
+            catDragState = {
+              catName,
+              el: groupEl
+            };
+            groupEl.classList.add("ring-2", "ring-slate-400", "rounded-2xl", "bg-white/90", "p-1.5", "shadow-md", "z-20", "relative");
+          }, 320);
+
+          const clearHold = () => {
+            clearTimeout(timer);
+            window.removeEventListener("pointermove", onMoveCheck);
+            window.removeEventListener("pointerup", clearHold);
+            window.removeEventListener("pointercancel", clearHold);
+          };
+
+          const onMoveCheck = (ev) => {
+            if (!catDragState && (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8)) {
+              clearHold();
+            }
+          };
+
+          window.addEventListener("pointermove", onMoveCheck);
+          window.addEventListener("pointerup", clearHold);
+          window.addEventListener("pointercancel", clearHold);
+        });
+      });
+    }
+
+    function handleActiveCategoryDragMove(clientY) {
+      if (!catDragState) return;
+      const { el } = catDragState;
+      const parent = el.parentElement;
+      if (!parent) return;
+      const siblings = Array.from(parent.querySelectorAll("[data-draggable-cat-group='true']"));
+      for (const sib of siblings) {
+        if (sib === el) continue;
+        const rect = sib.getBoundingClientRect();
+        const midY = rect.top + rect.height / 2;
+        if (clientY < midY && el.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_PRECEDING) {
+          parent.insertBefore(el, sib);
+          break;
+        } else if (clientY > midY && el.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          parent.insertBefore(el, sib.nextSibling);
+          break;
+        }
+      }
+    }
+
+    function finishActiveCategoryDrag() {
+      if (!catDragState) return;
+      const { el } = catDragState;
+      el.classList.remove("ring-2", "ring-slate-400", "rounded-2xl", "bg-white/90", "p-1.5", "shadow-md", "z-20", "relative");
+      const parent = el.parentElement;
+      catDragState = null;
+      if (!parent || !myUser) return;
+
+      const visibleOrder = Array.from(parent.querySelectorAll("[data-draggable-cat-group='true']")).map(
+        (node) => node.dataset.catGroupName
+      );
+      if (visibleOrder.length > 0) {
+        const currentCats = appState.goalCategories[myUser] || [];
+        const remainingCats = currentCats.filter((c) => !visibleOrder.includes(c));
+        appState.goalCategories[myUser] = [...visibleOrder, ...remainingCats];
+        persistState();
+        renderAll();
+        showToast("카테고리 순서가 변경되었습니다!");
+      }
+    }
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!catDragState) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        if (touch) handleActiveCategoryDragMove(touch.clientY);
+      },
+      { passive: false }
+    );
+    window.addEventListener("pointermove", (e) => {
+      if (catDragState) handleActiveCategoryDragMove(e.clientY);
+    });
+    window.addEventListener("pointerup", finishActiveCategoryDrag);
+    window.addEventListener("pointercancel", finishActiveCategoryDrag);
+    window.addEventListener("touchend", finishActiveCategoryDrag);
 
     function renderGoals() {
       if (!myUser) return;
       const isJ = myUser === "jeongeun";
       const myCats = appState.goalCategories[myUser] || ["취업 준비", "자격증", "독서"];
+
+      const jCardEl = document.getElementById("jeongeun-goals-card");
+      const mCardEl = document.getElementById("minyoung-goals-card");
+      if (jCardEl && mCardEl) {
+        jCardEl.style.order = isJ ? "1" : "2";
+        mCardEl.style.order = isJ ? "2" : "1";
+      }
 
       document.getElementById("goal-date-display").textContent = formatKoreanDateWithDow(selectedGoalDate);
       const badgeEl = document.getElementById("goal-date-badge");
@@ -1849,40 +2535,128 @@
         const accentBg = ownerKey === "jeongeun" ? "bg-[#0EA5E9] border-[#0EA5E9]" : "bg-[#10B981] border-[#10B981]";
         const tagColor = ownerKey === "jeongeun" ? "bg-[#EBF7FE] text-[#0EA5E9] border-[#BAE3FC]" : "bg-[#ECFDF5] text-[#10B981] border-[#A7F3D0]";
         const canEdit = ownerKey === myUser;
+        const ownerCats = appState.goalCategories[ownerKey] || ["취업 준비", "자격증", "독서"];
 
-        container.innerHTML = items
-          .map(
-            (g) => `
-            <div class="bg-white rounded-2xl border border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-2xs">
-              <button onclick="toggleGoalDone('${g.id}')" class="flex items-center gap-2.5 flex-1 text-left min-w-0 ${canEdit ? "" : "cursor-default"}">
-                <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
-                  g.done ? `${accentBg} text-white` : "border-slate-300 bg-white"
-                }">
-                  ${g.done ? `<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>` : ""}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold ${tagColor}">${g.category || "기타"}</span>
+        // 카테고리 순서대로 그룹화 (등록된 카테고리 우선, 그 외 카테고리도 유지)
+        const categoryOrder = Array.from(new Set([...ownerCats, ...items.map((g) => g.category || "기타")]));
+        const groupsHtml = categoryOrder
+          .map((catName) => {
+            const catItems = items
+              .filter((g) => (g.category || "기타") === catName)
+              .sort((a, b) => {
+                // 6번: 완료된 항목은 각 카테고리 맨 아래로 정렬
+                if (Boolean(a.done) !== Boolean(b.done)) {
+                  return a.done ? 1 : -1;
+                }
+                const oa = typeof a.order === "number" ? a.order : 0;
+                const ob = typeof b.order === "number" ? b.order : 0;
+                return oa - ob;
+              });
+
+            if (catItems.length === 0) return "";
+            const catDoneCnt = catItems.filter((g) => g.done).length;
+
+            const rowsHtml = catItems
+              .map((g) => {
+                const isEditing = canEdit && editingGoalId === g.id;
+                if (isEditing) {
+                  const catOptions = Array.from(new Set([...ownerCats, g.category || "기타"]))
+                    .map((c) => `<option value="${c}" ${c === editingGoalCategory ? "selected" : ""}>${c}</option>`)
+                    .join("");
+                  return `
+                    <div class="bg-white rounded-2xl border-2 ${ownerKey === "jeongeun" ? "border-[#0EA5E9]" : "border-[#10B981]"} p-2.5 space-y-2 shadow-xs">
+                      <div class="flex items-center gap-1.5">
+                        <select id="edit-goal-cat-${g.id}" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-700 focus:outline-none">
+                          ${catOptions}
+                        </select>
+                        <input id="edit-goal-input-${g.id}" type="text" value="${g.text.replace(/"/g, "&quot;")}"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditGoal('${g.id}');}else if(event.key==='Escape'){cancelEditGoal();}"
+                          class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white" />
+                      </div>
+                      <div class="flex items-center justify-end gap-1.5">
+                        <button type="button" onclick="cancelEditGoal()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">취소</button>
+                        <button type="button" onclick="saveEditGoal('${g.id}')" class="px-2.5 py-1 rounded-lg ${ownerKey === "jeongeun" ? "bg-[#0EA5E9]" : "bg-[#10B981]"} text-white text-[11px] font-bold">저장</button>
+                      </div>
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div data-draggable-goal="${canEdit ? "true" : "false"}" data-goal-id="${g.id}" data-goal-category="${catName}"
+                    class="bg-white rounded-2xl border border-slate-200/80 px-3 py-2.5 flex items-center justify-between gap-2 shadow-2xs transition-transform select-none relative ${openGoalMenuId === g.id ? "z-30" : ""}">
+                    <button type="button" onclick="toggleGoalDone('${g.id}')" class="flex items-center gap-2.5 flex-1 text-left min-w-0 ${canEdit ? "" : "cursor-default"}">
+                      <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                        g.done ? `${accentBg} text-white` : "border-slate-300 bg-white"
+                      }">
+                        ${g.done ? `<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>` : ""}
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${
+                            g.isPrivate
+                              ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-extrabold shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i>나만 보기</span>`
+                              : ""
+                          }
+                          <span class="text-xs font-semibold break-words ${g.done ? "line-through text-slate-400" : "text-slate-800"}">${g.text}</span>
+                        </div>
+                      </div>
+                    </button>
                     ${
-                      g.isPrivate
-                        ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-extrabold shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i>나만 보기</span>`
+                      canEdit
+                        ? `<div class="relative shrink-0" data-goal-menu-wrap="true">
+                            <button type="button" onclick="toggleGoalMenu('${g.id}', event)"
+                              class="w-7 h-7 rounded-lg hover:bg-slate-100 active:scale-95 text-slate-400 hover:text-slate-600 flex items-center justify-center transition"
+                              title="더보기 메뉴" aria-label="더보기 메뉴">
+                              <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                            </button>
+                            ${
+                              openGoalMenuId === g.id
+                                ? `<div class="absolute right-0 top-8 w-36 bg-white rounded-2xl border border-slate-200/90 shadow-xl py-1.5 z-40 animate-pop">
+                                    <button type="button" onclick="startEditGoal('${g.id}')"
+                                      class="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2 transition">
+                                      <i data-lucide="pencil" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+                                      <span>수정하기</span>
+                                    </button>
+                                    <button type="button" onclick="openGoalMenuId=null; openQuickDatePicker('moveGoal', '${g.id}')"
+                                      class="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2 transition">
+                                      <i data-lucide="calendar-arrow-up" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                                      <span>다른 날짜로 이동</span>
+                                    </button>
+                                    <button type="button" onclick="deleteGoal('${g.id}')"
+                                      class="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50/70 flex items-center gap-2 transition">
+                                      <i data-lucide="trash-2" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
+                                      <span>삭제하기</span>
+                                    </button>
+                                  </div>`
+                                : ""
+                            }
+                          </div>`
                         : ""
                     }
-                    <span class="text-xs font-semibold truncate ${g.done ? "line-through text-slate-400" : "text-slate-800"}">${g.text}</span>
                   </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div data-draggable-cat-group="${canEdit ? "true" : "false"}" data-cat-group-name="${catName}" class="space-y-1.5 pt-1 first:pt-0 transition-transform select-none">
+                <div data-cat-drag-handle="${canEdit ? "true" : "false"}" class="flex items-center justify-between px-1 ${canEdit ? "cursor-grab active:cursor-grabbing" : ""}">
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${tagColor}">${catName}</span>
+                  <span class="text-[10px] font-bold text-slate-400">${catDoneCnt}/${catItems.length}</span>
                 </div>
-              </button>
-              ${
-                canEdit
-                  ? `<button onclick="deleteGoal('${g.id}')" class="text-slate-300 hover:text-rose-500 p-1 shrink-0 transition" aria-label="삭제">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>`
-                  : ""
-              }
-            </div>
-          `
-          )
+                <div class="space-y-1.5">
+                  ${rowsHtml}
+                </div>
+              </div>
+            `;
+          })
           .join("");
+
+        container.innerHTML = groupsHtml;
+        if (canEdit) {
+          initGoalLongPressDrag(container);
+          initCategoryLongPressDrag(container);
+        }
       };
 
       renderOwnerGoalList("jeongeun", "jeongeun-goals-list", "jeongeun-goals-progress", "jeongeun-goals-header");
@@ -1947,26 +2721,6 @@
       persistState();
       renderAll();
       showToast(`타이머에서 '${catName}' 카테고리가 삭제되었습니다.`);
-    };
-
-    window.deleteCategory = function(catName) {
-      if (!myUser) return;
-      const list = appState.categories[myUser] || [];
-      if (list.length <= 1) {
-        showToast("최소 1개의 카테고리는 남겨야 해요!");
-        return;
-      }
-      appState.categories[myUser] = list.filter((c) => c !== catName);
-      if (activeStudyCategory === catName) {
-        activeStudyCategory = appState.categories[myUser][0];
-      }
-      if (selectedGoalCategory === catName) {
-        selectedGoalCategory = appState.categories[myUser][0];
-      }
-      saveTimerPersistence();
-      persistState();
-      renderAll();
-      showToast(`'${catName}' 카테고리가 삭제되었습니다.`);
     };
 
     window.selectStudyCategory = function(catName) {
@@ -2492,10 +3246,6 @@
       );
       const jDayGoals = dayGoals.filter((g) => g.owner === "jeongeun");
       const mDayGoals = dayGoals.filter((g) => g.owner === "minyoung");
-      const totalDone = dayGoals.filter((g) => g.done).length;
-
-      document.getElementById("cal-goals-summary-count").textContent =
-        dayGoals.length > 0 ? `총 ${dayGoals.length}개 중 ${totalDone}개 완료` : "";
 
       const calGoalsContainer = document.getElementById("selected-date-goals-list");
       if (dayGoals.length === 0) {
@@ -2508,13 +3258,11 @@
           const badgeCls = isJOwner ? "bg-[#0EA5E9] text-white" : "bg-[#10B981] text-white";
           const checkBg = isJOwner ? "bg-[#0EA5E9] border-[#0EA5E9]" : "bg-[#10B981] border-[#10B981]";
           const boxBg = isJOwner ? "bg-[#EBF7FE]/45 border-[#BAE3FC]/70" : "bg-[#ECFDF5]/45 border-[#A7F3D0]/70";
-          const doneCnt = list.filter((g) => g.done).length;
 
           return `
             <div class="rounded-xl border ${boxBg} p-2.5 space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${ownerName}</span>
-                <span class="text-[10px] font-bold text-slate-500">${doneCnt}/${list.length} 완료</span>
               </div>
               <div class="space-y-1">
                 ${list
@@ -2542,7 +3290,9 @@
           `;
         };
         calGoalsContainer.innerHTML =
-          renderCalOwnerGoals("jeongeun", jDayGoals) + renderCalOwnerGoals("minyoung", mDayGoals);
+          myUser === "minyoung"
+            ? renderCalOwnerGoals("minyoung", mDayGoals) + renderCalOwnerGoals("jeongeun", jDayGoals)
+            : renderCalOwnerGoals("jeongeun", jDayGoals) + renderCalOwnerGoals("minyoung", mDayGoals);
       }
 
       const dayMyEvents = myEvents.filter((ev) => ev.date === selectedCalDate);
