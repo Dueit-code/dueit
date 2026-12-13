@@ -298,7 +298,7 @@
             <div class="rounded-[20px] p-3.5 bg-gradient-to-b from-[#ECFDF5]/80 to-white border border-[#A7F3D0] shadow-2xs">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <div id="home-avatar-minyoung" class="w-8 h-8 rounded-full bg-white border border-[#A7F3D0] flex items-center justify-center p-1 overflow-hidden shrink-0"></div>
+                  <div id="home-avatar-minyoung" class="w-8 h-8 rounded-full bg-white border-[#A7F3D0] flex items-center justify-center p-1 overflow-hidden shrink-0"></div>
                   <span id="home-name-minyoung" class="text-xs font-extrabold text-slate-900 truncate">민영</span>
                 </div>
                 <span id="home-pct-minyoung" class="text-xs font-extrabold text-[#10B981]">50%</span>
@@ -797,7 +797,7 @@
       </div>
     </div>
 
-    <!-- Photo Crop & Zoom Editor Modal (for 수다 떨기 사진 편집) -->
+    <!-- Photo Crop & Zoom Editor Modal (for 수다 떨기 & 프로필 사진 편집) -->
     <div id="photo-crop-modal" class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="w-full max-w-[340px] rounded-[26px] bg-white border border-slate-200 shadow-2xl p-4 space-y-3 animate-pop">
         <div class="flex items-center justify-between">
@@ -1673,9 +1673,7 @@
       }
     };
 
-    window.handleChatPhotoSelect = function(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    function loadNormalizedImageFromFile(file, callback) {
       const reader = new FileReader();
       reader.onload = function(evt) {
         const rawImg = new Image();
@@ -1701,17 +1699,26 @@
 
           const normalizedImg = new Image();
           normalizedImg.onload = function() {
-            openPhotoCropModal(normalizedImg);
+            callback(normalizedImg);
           };
           normalizedImg.src = normCanvas.toDataURL("image/jpeg", 0.92);
         };
         rawImg.src = evt.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    window.handleChatPhotoSelect = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      loadNormalizedImageFromFile(file, (normalizedImg) => {
+        openPhotoCropModal(normalizedImg, "chat");
+      });
     };
 
-    // 사진 확대 · 자르기(크롭) 편집기 상태 및 제어
+    // 사진 확대 · 자르기(크롭) 편집기 상태 및 제어 (수다 떨기 & 프로필 공용)
     let cropEditorState = {
+      target: "chat",
       img: null,
       aspect: "free",
       zoom: 1,
@@ -1808,10 +1815,12 @@
       ctx.stroke();
     }
 
-    function openPhotoCropModal(img) {
+    function openPhotoCropModal(img, target = "chat") {
+      const initialAspect = target === "profile" ? "1:1" : "free";
       cropEditorState = {
+        target,
         img,
-        aspect: "free",
+        aspect: initialAspect,
         zoom: 1,
         offsetX: 0,
         offsetY: 0,
@@ -1823,7 +1832,7 @@
       if (slider) slider.value = "1";
       document.querySelectorAll(".crop-aspect-btn").forEach((btn) => {
         btn.className =
-          btn.dataset.cropAspect === "free"
+          btn.dataset.cropAspect === initialAspect
             ? "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-900 text-white transition"
             : "crop-aspect-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 transition";
       });
@@ -1834,8 +1843,13 @@
 
     window.closePhotoCropModal = function() {
       document.getElementById("photo-crop-modal").classList.add("hidden");
-      const input = document.getElementById("home-chat-photo-input");
-      if (input && !draftChatPhotoUrl) input.value = "";
+      if (cropEditorState.target === "profile") {
+        const pInput = document.getElementById("profile-photo-input");
+        if (pInput) pInput.value = "";
+      } else {
+        const input = document.getElementById("home-chat-photo-input");
+        if (input && !draftChatPhotoUrl) input.value = "";
+      }
     };
 
     window.setCropAspect = function(aspect) {
@@ -1871,7 +1885,7 @@
       const srcW = Math.max(1, Math.min(img.width - srcX, boxW / scale));
       const srcH = Math.max(1, Math.min(img.height - srcY, boxH / scale));
 
-      const maxOut = 720;
+      const maxOut = cropEditorState.target === "profile" ? 400 : 720;
       let outW = Math.round(srcW);
       let outH = Math.round(srcH);
       if (outW > maxOut || outH > maxOut) {
@@ -1892,10 +1906,20 @@
       outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
       outCtx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, outCanvas.width, outCanvas.height);
 
-      draftChatPhotoUrl = outCanvas.toDataURL("image/jpeg", 0.85);
-      document.getElementById("chat-draft-photo-img").src = draftChatPhotoUrl;
-      document.getElementById("chat-draft-photo-preview").classList.remove("hidden");
+      const croppedDataUrl = outCanvas.toDataURL("image/jpeg", 0.85);
       document.getElementById("photo-crop-modal").classList.add("hidden");
+
+      if (cropEditorState.target === "profile") {
+        draftPhotoUrl = croppedDataUrl;
+        const pInput = document.getElementById("profile-photo-input");
+        if (pInput) pInput.value = "";
+        renderProfileTab();
+        showToast("사진이 편집되었습니다. 저장 버튼을 눌러주세요!");
+      } else {
+        draftChatPhotoUrl = croppedDataUrl;
+        document.getElementById("chat-draft-photo-img").src = draftChatPhotoUrl;
+        document.getElementById("chat-draft-photo-preview").classList.remove("hidden");
+      }
       lucide.createIcons();
     };
 
@@ -2227,49 +2251,78 @@
       renderAll();
     };
 
-    // 길게 눌러 드래그 순서 변경 (터치 & 마우스 모두 지원)
+    // 길게 눌러 드래그 순서 변경 (모바일 터치 & 마우스 안정화)
     let goalDragState = null;
 
     function initGoalLongPressDrag(containerEl) {
       if (!containerEl) return;
       containerEl.querySelectorAll("[data-draggable-goal='true']").forEach((itemEl) => {
-        const startHold = (clientX, clientY, targetEl) => {
+        itemEl.style.touchAction = "pan-y";
+        itemEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        const startHold = (startX, startY, targetEl) => {
           if (targetEl.closest("button, input, select")) return;
+          if (goalDragState || catDragState) return;
           const goalId = itemEl.dataset.goalId;
           const category = itemEl.dataset.goalCategory;
+          let holdActive = true;
+
           const timer = setTimeout(() => {
+            if (!holdActive) return;
             if (navigator.vibrate) {
               try { navigator.vibrate(25); } catch (e) {}
             }
             goalDragState = {
               goalId,
               category,
-              el: itemEl,
-              startY: clientY
+              el: itemEl
             };
             itemEl.classList.add("ring-2", "ring-slate-400", "scale-[1.02]", "shadow-md", "z-20", "relative");
-          }, 320);
+          }, 280);
 
           const clearHold = () => {
+            holdActive = false;
             clearTimeout(timer);
-            window.removeEventListener("pointermove", onMoveCheck);
-            window.removeEventListener("pointerup", clearHold);
-            window.removeEventListener("pointercancel", clearHold);
+            window.removeEventListener("touchmove", onTouchCheck);
+            window.removeEventListener("touchend", clearHold);
+            window.removeEventListener("touchcancel", clearHold);
+            window.removeEventListener("mousemove", onMouseCheck);
+            window.removeEventListener("mouseup", clearHold);
           };
 
-          const onMoveCheck = (ev) => {
-            if (!goalDragState && (Math.abs(ev.clientX - clientX) > 8 || Math.abs(ev.clientY - clientY) > 8)) {
+          const onTouchCheck = (ev) => {
+            if (goalDragState) return;
+            const t = ev.touches[0];
+            if (t && (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10)) {
               clearHold();
             }
           };
 
-          window.addEventListener("pointermove", onMoveCheck);
-          window.addEventListener("pointerup", clearHold);
-          window.addEventListener("pointercancel", clearHold);
+          const onMouseCheck = (ev) => {
+            if (goalDragState) return;
+            if (Math.abs(ev.clientX - startX) > 10 || Math.abs(ev.clientY - startY) > 10) {
+              clearHold();
+            }
+          };
+
+          window.addEventListener("touchmove", onTouchCheck, { passive: true });
+          window.addEventListener("touchend", clearHold);
+          window.addEventListener("touchcancel", clearHold);
+          window.addEventListener("mousemove", onMouseCheck);
+          window.addEventListener("mouseup", clearHold);
         };
 
-        itemEl.addEventListener("pointerdown", (e) => {
-          startHold(e.clientX, e.clientY, e.target);
+        itemEl.addEventListener(
+          "touchstart",
+          (e) => {
+            const t = e.touches[0];
+            if (t) startHold(t.clientX, t.clientY, e.target);
+          },
+          { passive: true }
+        );
+
+        itemEl.addEventListener("mousedown", (e) => {
+          if (e.button === 0) startHold(e.clientX, e.clientY, e.target);
         });
       });
     }
@@ -2285,7 +2338,7 @@
       { passive: false }
     );
 
-    window.addEventListener("pointermove", (e) => {
+    window.addEventListener("mousemove", (e) => {
       if (!goalDragState) return;
       handleActiveGoalDragMove(e.clientY);
     });
@@ -2328,16 +2381,16 @@
           if (g) g.order = idx;
         });
         persistState();
-        renderGoals();
-        lucide.createIcons();
+        renderAll();
+        showToast("목록 순서가 변경되었습니다!");
       }
     }
 
-    window.addEventListener("pointerup", finishActiveGoalDrag);
-    window.addEventListener("pointercancel", finishActiveGoalDrag);
+    window.addEventListener("mouseup", finishActiveGoalDrag);
     window.addEventListener("touchend", finishActiveGoalDrag);
+    window.addEventListener("touchcancel", finishActiveGoalDrag);
 
-    // 카테고리 그룹 꾹 눌러 드래그 순서 변경
+    // 카테고리 그룹 꾹 눌러 드래그 순서 변경 (모바일 터치 & 마우스 안정화)
     let catDragState = null;
 
     function initCategoryLongPressDrag(containerEl) {
@@ -2345,14 +2398,17 @@
       containerEl.querySelectorAll("[data-draggable-cat-group='true']").forEach((groupEl) => {
         const headerEl = groupEl.querySelector("[data-cat-drag-handle='true']");
         if (!headerEl) return;
+        headerEl.style.touchAction = "pan-y";
+        headerEl.addEventListener("contextmenu", (e) => e.preventDefault());
 
-        headerEl.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button")) return;
+        const startCatHold = (startX, startY, targetEl) => {
+          if (targetEl.closest("button")) return;
+          if (goalDragState || catDragState) return;
           const catName = groupEl.dataset.catGroupName;
-          const startX = e.clientX;
-          const startY = e.clientY;
+          let holdActive = true;
 
           const timer = setTimeout(() => {
+            if (!holdActive) return;
             if (navigator.vibrate) {
               try { navigator.vibrate(25); } catch (err) {}
             }
@@ -2361,24 +2417,51 @@
               el: groupEl
             };
             groupEl.classList.add("ring-2", "ring-slate-400", "rounded-2xl", "bg-white/90", "p-1.5", "shadow-md", "z-20", "relative");
-          }, 320);
+          }, 280);
 
           const clearHold = () => {
+            holdActive = false;
             clearTimeout(timer);
-            window.removeEventListener("pointermove", onMoveCheck);
-            window.removeEventListener("pointerup", clearHold);
-            window.removeEventListener("pointercancel", clearHold);
+            window.removeEventListener("touchmove", onTouchCheck);
+            window.removeEventListener("touchend", clearHold);
+            window.removeEventListener("touchcancel", clearHold);
+            window.removeEventListener("mousemove", onMouseCheck);
+            window.removeEventListener("mouseup", clearHold);
           };
 
-          const onMoveCheck = (ev) => {
-            if (!catDragState && (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8)) {
+          const onTouchCheck = (ev) => {
+            if (catDragState) return;
+            const t = ev.touches[0];
+            if (t && (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10)) {
               clearHold();
             }
           };
 
-          window.addEventListener("pointermove", onMoveCheck);
-          window.addEventListener("pointerup", clearHold);
-          window.addEventListener("pointercancel", clearHold);
+          const onMouseCheck = (ev) => {
+            if (catDragState) return;
+            if (Math.abs(ev.clientX - startX) > 10 || Math.abs(ev.clientY - startY) > 10) {
+              clearHold();
+            }
+          };
+
+          window.addEventListener("touchmove", onTouchCheck, { passive: true });
+          window.addEventListener("touchend", clearHold);
+          window.addEventListener("touchcancel", clearHold);
+          window.addEventListener("mousemove", onMouseCheck);
+          window.addEventListener("mouseup", clearHold);
+        };
+
+        headerEl.addEventListener(
+          "touchstart",
+          (e) => {
+            const t = e.touches[0];
+            if (t) startCatHold(t.clientX, t.clientY, e.target);
+          },
+          { passive: true }
+        );
+
+        headerEl.addEventListener("mousedown", (e) => {
+          if (e.button === 0) startCatHold(e.clientX, e.clientY, e.target);
         });
       });
     }
@@ -2434,12 +2517,12 @@
       },
       { passive: false }
     );
-    window.addEventListener("pointermove", (e) => {
+    window.addEventListener("mousemove", (e) => {
       if (catDragState) handleActiveCategoryDragMove(e.clientY);
     });
-    window.addEventListener("pointerup", finishActiveCategoryDrag);
-    window.addEventListener("pointercancel", finishActiveCategoryDrag);
+    window.addEventListener("mouseup", finishActiveCategoryDrag);
     window.addEventListener("touchend", finishActiveCategoryDrag);
+    window.addEventListener("touchcancel", finishActiveCategoryDrag);
 
     function renderGoals() {
       if (!myUser) return;
@@ -2544,7 +2627,7 @@
             const catItems = items
               .filter((g) => (g.category || "기타") === catName)
               .sort((a, b) => {
-                // 6번: 완료된 항목은 각 카테고리 맨 아래로 정렬
+                // 완료된 항목은 각 카테고리 맨 아래로 정렬
                 if (Boolean(a.done) !== Boolean(b.done)) {
                   return a.done ? 1 : -1;
                 }
@@ -3258,6 +3341,19 @@
           const badgeCls = isJOwner ? "bg-[#0EA5E9] text-white" : "bg-[#10B981] text-white";
           const checkBg = isJOwner ? "bg-[#0EA5E9] border-[#0EA5E9]" : "bg-[#10B981] border-[#10B981]";
           const boxBg = isJOwner ? "bg-[#EBF7FE]/45 border-[#BAE3FC]/70" : "bg-[#ECFDF5]/45 border-[#A7F3D0]/70";
+          const ownerCats = appState.goalCategories[ownerKey] || ["취업 준비", "자격증", "독서"];
+          const categoryOrder = Array.from(new Set([...ownerCats, ...list.map((g) => g.category || "기타")]));
+
+          // 목표 탭과 동일한 순서로 정렬 (카테고리 순서 → 미완료 우선 / 완료 하단 → 드래그 순서)
+          const sortedList = [...list].sort((a, b) => {
+            const catIdxA = categoryOrder.indexOf(a.category || "기타");
+            const catIdxB = categoryOrder.indexOf(b.category || "기타");
+            if (catIdxA !== catIdxB) return catIdxA - catIdxB;
+            if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+            const oa = typeof a.order === "number" ? a.order : 0;
+            const ob = typeof b.order === "number" ? b.order : 0;
+            return oa - ob;
+          });
 
           return `
             <div class="rounded-xl border ${boxBg} p-2.5 space-y-1.5">
@@ -3265,7 +3361,7 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${ownerName}</span>
               </div>
               <div class="space-y-1">
-                ${list
+                ${sortedList
                   .map(
                     (g) => `
                     <div class="flex items-center gap-2 text-xs">
@@ -3358,26 +3454,9 @@
     window.handleProfilePhotoUpload = function(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const size = 200;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          draftPhotoUrl = canvas.toDataURL("image/jpeg", 0.82);
-          renderProfileTab();
-          showToast("사진이 선택되었습니다. 저장 버튼을 눌러주세요!");
-        };
-        img.src = evt.target.result;
-      };
-      reader.readAsDataURL(file);
+      loadNormalizedImageFromFile(file, (normalizedImg) => {
+        openPhotoCropModal(normalizedImg, "profile");
+      });
     };
 
     window.selectProfileAnimalIcon = function(emoji) {
