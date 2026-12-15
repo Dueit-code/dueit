@@ -322,7 +322,7 @@
             <h3 class="text-sm font-extrabold text-slate-800">💬 수다 떨기</h3>
           </div>
 
-          <div id="home-chat-list" class="space-y-2 max-h-56 overflow-y-auto no-scrollbar pr-0.5"></div>
+          <div id="home-chat-list" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar pr-0.5"></div>
 
           <div id="chat-draft-photo-preview" class="hidden relative inline-block">
             <img id="chat-draft-photo-img" src="" alt="첨부 사진 미리보기" class="h-20 w-auto rounded-xl border border-slate-200 object-cover shadow-2xs" />
@@ -333,17 +333,17 @@
             </button>
           </div>
 
-          <form onsubmit="handlePostComment(event)" class="flex items-center gap-2 pt-1">
+          <form onsubmit="handlePostComment(event)" class="flex items-center gap-1.5 pt-1 min-w-0">
             <label for="home-chat-photo-input"
               class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-500 flex items-center justify-center cursor-pointer shrink-0 transition"
               title="사진 첨부">
               <i data-lucide="image" class="w-4 h-4"></i>
             </label>
             <input id="home-chat-photo-input" type="file" accept="image/*" onchange="handleChatPhotoSelect(event)" class="hidden" />
-            <input id="home-chat-input" type="text" placeholder="친구에게 댓글이나 사진 남기기..."
-              class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-400 transition" />
+            <input id="home-chat-input" type="text" placeholder="메시지나 사진 남기기..."
+              class="flex-1 min-w-0 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-400 transition" />
             <button id="home-chat-submit-btn" type="submit"
-              class="px-4 py-2.5 rounded-xl bg-[#0EA5E9] hover:opacity-95 active:scale-95 text-white text-xs font-bold shrink-0 transition">
+              class="px-3.5 py-2.5 rounded-xl bg-[#0EA5E9] hover:opacity-95 active:scale-95 text-white text-xs font-bold shrink-0 transition">
               등록
             </button>
           </form>
@@ -1037,9 +1037,53 @@
     // 백그라운드/종료 후에도 정확한 시간을 유지하기 위한 타임스탬프 기반 상태
     let swRunning = false;
     let swBaseElapsed = 0;      // 일시정지 전까지 누적된 초
+    let swBaseByDate = {};      // 일시정지 전까지 날짜별(YYYY-MM-DD)로 누적된 초
     let swStartTime = null;     // 현재 실행 시작 시각 (Date.now())
     let swElapsedSeconds = 0;   // 현재 표시용 총 경과 초
     let swInterval = null;
+
+    function formatDateKeyFromTimestamp(ts) {
+      const d = new Date(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function splitDurationByMidnight(startTs, endTs) {
+      const map = {};
+      if (!startTs || endTs <= startTs) return map;
+      let cursor = startTs;
+      while (cursor < endTs) {
+        const curDate = new Date(cursor);
+        const nextMidnight = new Date(
+          curDate.getFullYear(),
+          curDate.getMonth(),
+          curDate.getDate() + 1,
+          0, 0, 0, 0
+        ).getTime();
+        const segEnd = Math.min(endTs, nextMidnight);
+        const dateKey = formatDateKeyFromTimestamp(cursor);
+        map[dateKey] = (map[dateKey] || 0) + (segEnd - cursor) / 1000;
+        cursor = segEnd;
+      }
+      return map;
+    }
+
+    function getLiveStopwatchByDate() {
+      const result = { ...swBaseByDate };
+      if (swRunning && swStartTime) {
+        const runningMap = splitDurationByMidnight(swStartTime, Date.now());
+        for (const [dKey, secs] of Object.entries(runningMap)) {
+          result[dKey] = (result[dKey] || 0) + secs;
+        }
+      }
+      if (Object.keys(result).length === 0) {
+        const total = getLiveStopwatchSeconds();
+        if (total > 0) result[TODAY_STR] = total;
+      }
+      return result;
+    }
 
     let pmFocusMinutes = 30;
     let pmBreakMinutes = 5;
@@ -1064,6 +1108,7 @@
           JSON.stringify({
             swRunning,
             swBaseElapsed,
+            swBaseByDate,
             swStartTime,
             activeStudyCategory,
             pmFocusMinutes,
@@ -1152,9 +1197,13 @@
 
         // 스톱워치 복원
         swBaseElapsed = Number(saved.swBaseElapsed) || 0;
+        swBaseByDate = saved.swBaseByDate && typeof saved.swBaseByDate === "object" ? { ...saved.swBaseByDate } : {};
         swStartTime = saved.swStartTime ? Number(saved.swStartTime) : null;
         swRunning = Boolean(saved.swRunning && swStartTime);
         swElapsedSeconds = getLiveStopwatchSeconds();
+        if (swBaseElapsed > 0 && Object.keys(swBaseByDate).length === 0) {
+          swBaseByDate[TODAY_STR] = swBaseElapsed;
+        }
 
         const swDisp = document.getElementById("sw-display");
         if (swDisp) swDisp.textContent = formatHMS(swElapsedSeconds);
@@ -2003,6 +2052,20 @@
       return comment.time;
     }
 
+    function getLastReadChatKey() {
+      return `duet_last_read_chat_id_${myUser || "guest"}`;
+    }
+
+    function markAllChatsAsRead() {
+      if (!myUser) return;
+      const comments = appState.comments || [];
+      if (comments.length === 0) return;
+      const lastId = comments[comments.length - 1].id;
+      try {
+        localStorage.setItem(getLastReadChatKey(), lastId);
+      } catch (e) {}
+    }
+
     function renderComments() {
       const comments = appState.comments || [];
       const listEl = document.getElementById("home-chat-list");
@@ -2010,6 +2073,24 @@
       if (comments.length === 0) {
         listEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">첫 메시지나 사진을 보내보세요!</div>`;
         return;
+      }
+
+      let lastReadId = null;
+      try {
+        lastReadId = localStorage.getItem(getLastReadChatKey());
+      } catch (e) {}
+
+      let firstUnreadId = null;
+      if (lastReadId) {
+        const lastReadIdx = comments.findIndex((c) => c.id === lastReadId);
+        if (lastReadIdx >= 0 && lastReadIdx < comments.length - 1) {
+          const unreadSlice = comments.slice(lastReadIdx + 1);
+          const firstPartnerUnread = unreadSlice.find((c) => c.author !== myUser);
+          firstUnreadId = firstPartnerUnread ? firstPartnerUnread.id : unreadSlice[0].id;
+        } else if (lastReadIdx === -1) {
+          const firstPartnerMsg = comments.find((c) => c.author !== myUser);
+          firstUnreadId = firstPartnerMsg ? firstPartnerMsg.id : comments[0].id;
+        }
       }
 
       listEl.innerHTML = comments
@@ -2021,7 +2102,7 @@
 
           if (isMine) {
             return `
-              <div class="flex items-end justify-end gap-1.5">
+              <div data-chat-msg-id="${c.id}" class="flex items-end justify-end gap-1.5">
                 <div class="flex flex-col items-end gap-0.5 shrink-0">
                   <button onclick="deleteComment('${c.id}')" class="text-slate-300 hover:text-rose-400 leading-none p-0.5" aria-label="메시지 삭제" title="삭제">
                     <i data-lucide="x" class="w-3 h-3"></i>
@@ -2048,7 +2129,7 @@
           }
 
           return `
-            <div class="flex items-start gap-2">
+            <div data-chat-msg-id="${c.id}" class="flex items-start gap-2">
               <div class="w-7 h-7 rounded-full bg-white border ${isAuthorJ ? "border-[#BAE3FC]" : "border-[#A7F3D0]"} flex items-center justify-center p-0.5 shrink-0 mt-0.5 overflow-hidden shadow-2xs">
                 ${renderAvatarNode(prof)}
               </div>
@@ -2077,6 +2158,20 @@
           `;
         })
         .join("");
+
+      requestAnimationFrame(() => {
+        if (firstUnreadId) {
+          const unreadEl = listEl.querySelector(`[data-chat-msg-id="${firstUnreadId}"]`);
+          if (unreadEl) {
+            listEl.scrollTop = Math.max(0, unreadEl.offsetTop - listEl.offsetTop - 4);
+          }
+        } else {
+          listEl.scrollTop = listEl.scrollHeight;
+        }
+        if (currentTab === "home") {
+          markAllChatsAsRead();
+        }
+      });
     }
 
     window.changeGoalDate = function(deltaDays) {
@@ -2823,6 +2918,11 @@
         lucide.createIcons();
         startStopwatchTicker();
       } else {
+        const now = Date.now();
+        const segMap = splitDurationByMidnight(swStartTime, now);
+        for (const [dKey, secs] of Object.entries(segMap)) {
+          swBaseByDate[dKey] = (swBaseByDate[dKey] || 0) + secs;
+        }
         swBaseElapsed = getLiveStopwatchSeconds();
         swElapsedSeconds = swBaseElapsed;
         swStartTime = null;
@@ -2837,6 +2937,7 @@
       const currentTotalSec = getLiveStopwatchSeconds();
       swRunning = false;
       swBaseElapsed = 0;
+      swBaseByDate = {};
       swStartTime = null;
       swElapsedSeconds = 0;
       clearInterval(swInterval);
@@ -2865,24 +2966,49 @@
         showToast("10초 이상 측정 후 누적 저장할 수 있어요!");
         return;
       }
-      const addMins = Math.max(1, Math.round(currentTotalSec / 60));
-      if (!appState.studyRecords[TODAY_STR]) {
-        appState.studyRecords[TODAY_STR] = {
-          jeongeun: { total: 0, byCategory: {} },
-          minyoung: { total: 0, byCategory: {} }
-        };
-      }
-      if (!appState.studyRecords[TODAY_STR][myUser]) {
-        appState.studyRecords[TODAY_STR][myUser] = { total: 0, byCategory: {} };
-      }
 
-      const rec = appState.studyRecords[TODAY_STR][myUser];
-      rec.total = (rec.total || 0) + addMins;
-      rec.byCategory = rec.byCategory || {};
-      rec.byCategory[activeStudyCategory] = (rec.byCategory[activeStudyCategory] || 0) + addMins;
+      const byDateMap = getLiveStopwatchByDate();
+      const totalAddMins = Math.max(1, Math.round(currentTotalSec / 60));
+      const dateEntries = Object.entries(byDateMap).sort(([a], [b]) => a.localeCompare(b));
+      const rawTotalSecs = dateEntries.reduce((sum, [, s]) => sum + s, 0) || currentTotalSec;
+
+      // 자정(00:00)을 넘겼다면 각 날짜별로 공부한 비율만큼 분을 배분하여 저장
+      const allocatedByDate = {};
+      let allocatedSum = 0;
+      dateEntries.forEach(([dKey, secs], idx) => {
+        if (idx === dateEntries.length - 1) {
+          allocatedByDate[dKey] = Math.max(0, totalAddMins - allocatedSum);
+        } else {
+          const mins = Math.round((secs / rawTotalSecs) * totalAddMins);
+          allocatedByDate[dKey] = mins;
+          allocatedSum += mins;
+        }
+      });
+
+      const savedSummaryParts = [];
+      for (const [dKey, addMins] of Object.entries(allocatedByDate)) {
+        if (addMins <= 0) continue;
+        if (!appState.studyRecords[dKey]) {
+          appState.studyRecords[dKey] = {
+            jeongeun: { total: 0, byCategory: {} },
+            minyoung: { total: 0, byCategory: {} }
+          };
+        }
+        if (!appState.studyRecords[dKey][myUser]) {
+          appState.studyRecords[dKey][myUser] = { total: 0, byCategory: {} };
+        }
+        const rec = appState.studyRecords[dKey][myUser];
+        rec.total = (rec.total || 0) + addMins;
+        rec.byCategory = rec.byCategory || {};
+        rec.byCategory[activeStudyCategory] = (rec.byCategory[activeStudyCategory] || 0) + addMins;
+
+        const [, mm, dd] = dKey.split("-");
+        savedSummaryParts.push(`${Number(mm)}/${Number(dd)} ${addMins}분`);
+      }
 
       swRunning = false;
       swBaseElapsed = 0;
+      swBaseByDate = {};
       swStartTime = null;
       clearInterval(swInterval);
       swElapsedSeconds = 0;
@@ -2892,7 +3018,11 @@
 
       persistState();
       renderAll();
-      showToast(`[${activeStudyCategory}] ${addMins}분이 오늘 누적 시간에 저장되었습니다!`);
+      if (savedSummaryParts.length > 1) {
+        showToast(`[${activeStudyCategory}] 자정 기준으로 나뉘어 저장되었습니다! (${savedSummaryParts.join(" · ")})`);
+      } else {
+        showToast(`[${activeStudyCategory}] ${totalAddMins}분이 오늘 누적 시간에 저장되었습니다!`);
+      }
     };
 
     function initPomodoroWheels() {
@@ -3625,7 +3755,7 @@
       document.getElementById("home-time-minyoung").textContent = formatMinutesKo(mStudyRec.total);
 
       const chatSubmitBtn = document.getElementById("home-chat-submit-btn");
-      chatSubmitBtn.className = `px-4 py-2.5 rounded-xl ${
+      chatSubmitBtn.className = `px-3.5 py-2.5 rounded-xl ${
         isJ ? "bg-[#0EA5E9]" : "bg-[#10B981]"
       } hover:opacity-95 active:scale-95 text-white text-xs font-bold shrink-0 transition`;
       renderComments();
